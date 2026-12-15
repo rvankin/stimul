@@ -3,6 +3,10 @@
    Telegram. Цели касания — не меньше 44×44, подписи с весом и повторами — не мельче 12 pt; при 200 % текста содержимое
    прокручивается. */
 :root {
+  /* Системная строка iOS и кнопки самого Telegram занимают две соседние области. */
+  --stimul-top: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px))
+    + var(--tg-content-safe-area-inset-top, 0px));
+  scroll-padding-top: var(--stimul-top);
   --stimul-bg: #ffffff;
   --stimul-text: #000000;
   --stimul-hint: #707579;
@@ -21,6 +25,7 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
+#app { padding-top: var(--stimul-top); }
 button { font: inherit; color: inherit; }
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
@@ -38,7 +43,7 @@ h1, h2, h3, p { margin: 0; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--stimul-top));
   padding: 32px 28px;
   text-align: center;
   background: var(--stimul-bg);
@@ -243,7 +248,7 @@ h1, h2, h3, p { margin: 0; }
 .page-bar {
   position: sticky;
   z-index: 5;
-  top: 0;
+  top: var(--stimul-top);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
