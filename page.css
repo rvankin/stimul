@@ -1,0 +1,407 @@
+/* Страница «Стимула» в Telegram (F32): цвета — переменные `--stimul-…` из `src/ui/theme.ts`. Визуальная концепция
+   «тренировочный пульт» (дизайн F32): крупный вес, рельс подходов, кольцевой таймер; основные кнопки — зелёные, их рисует
+   Telegram. Цели касания — не меньше 44×44, подписи с весом и повторами — не мельче 12 pt; при 200 % текста содержимое
+   прокручивается. */
+:root {
+  --stimul-bg: #ffffff;
+  --stimul-text: #000000;
+  --stimul-hint: #707579;
+  --radius: 14px;
+  --gap: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--stimul-secondary-bg, #f1f1f1);
+  color: var(--stimul-text);
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+button { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.hint { color: var(--stimul-hint); }
+.small { font-size: 15px; }
+.strong { font-weight: 600; }
+.center { text-align: center; }
+.line { margin-top: 4px; }
+
+/* «Обновите Telegram», «Не удалось открыть данные» — без кнопок на странице (макет «Что нового» v5, разделы 3 и 11). */
+.blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100vh;
+  padding: 32px 28px;
+  text-align: center;
+  background: var(--stimul-bg);
+}
+
+.blocked-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--stimul-secondary-bg, #f1f1f1);
+  color: var(--stimul-hint);
+  font-size: 32px;
+}
+
+.blocked h1 { font-size: 22px; font-weight: 600; }
+.blocked p { max-width: 34em; color: var(--stimul-hint); }
+
+/* Экран */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: 12px 16px 24px;
+}
+
+.card {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--stimul-section-bg, var(--stimul-bg));
+}
+
+.section { display: flex; flex-direction: column; gap: 6px; }
+.section-title {
+  margin: 6px 4px 0;
+  color: var(--stimul-section-header, var(--stimul-hint));
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.link {
+  min-height: 44px;
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  color: var(--stimul-link);
+  text-align: inherit;
+  cursor: pointer;
+}
+.link.small { min-height: 44px; font-size: 15px; }
+.link.inline { min-height: 0; padding: 0; font-size: inherit; }
+.link.wide { width: 100%; text-align: center; }
+.link:disabled { color: var(--stimul-hint); }
+
+.button {
+  min-height: 50px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.button.primary {
+  background: color-mix(in srgb, var(--stimul-main) 18%, var(--stimul-section-bg, var(--stimul-bg)));
+  color: var(--stimul-text);
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--stimul-link);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.warning {
+  padding: 10px 12px;
+  border: 1px solid var(--stimul-warning-border);
+  border-radius: 10px;
+  background: var(--stimul-warning-bg);
+  color: var(--stimul-warning-text);
+  font-size: 15px;
+}
+
+.warning-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--stimul-warning-border);
+  border-radius: var(--radius);
+  background: var(--stimul-warning-bg);
+  color: var(--stimul-warning-text);
+}
+.warning-card h3 { color: var(--stimul-warning-title); font-size: 17px; }
+
+/* Меню из строк */
+.menu { position: relative; }
+.menu-list {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  max-width: 86vw;
+  padding: 4px 0;
+  border-radius: 12px;
+  background: var(--stimul-section-bg, var(--stimul-bg));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .22);
+}
+.menu.end .menu-list { right: 0; left: auto; }
+.menu-list button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-list button + button { border-top: 1px solid var(--stimul-separator); }
+.menu-list .destructive { color: var(--stimul-destructive); }
+
+/* Пустая «Тренировка» */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 16px 24px;
+  text-align: center;
+}
+.empty-icon { color: var(--stimul-hint); font-size: 44px; line-height: 1; }
+.empty h1 { font-size: 22px; font-weight: 700; }
+.empty .button { width: 100%; max-width: 360px; }
+
+/* План дня */
+.day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.day-title { font-size: 17px; font-weight: 600; }
+.exercise-name { font-size: 17px; font-weight: 600; }
+.card.exercise { display: flex; flex-direction: column; gap: 2px; }
+.dimmed { opacity: .55; }
+
+/* Лист разовой */
+.sheet-head { padding: 4px 4px 0; }
+.sheet-head h1 { font-size: 22px; font-weight: 700; }
+.choices { padding: 0; }
+.choice + .choice { border-top: 1px solid var(--stimul-separator); }
+.choice-row, .option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.choice-text { display: flex; flex-direction: column; }
+.choice-value { color: var(--stimul-link); white-space: nowrap; }
+.options { border-top: 1px solid var(--stimul-separator); background: var(--stimul-secondary-bg); }
+.option { justify-content: flex-start; }
+.option-mark { width: 20px; color: var(--stimul-link); }
+.option.chosen { font-weight: 600; }
+
+/* Строки списков */
+.rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius);
+  background: var(--stimul-section-bg, var(--stimul-bg)); }
+.rows.card { padding: 0; }
+.row { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; }
+.row + .row { border-top: 1px solid var(--stimul-separator); }
+.rows.compact .row { min-height: 40px; }
+.row-icon { width: 18px; color: var(--stimul-hint); text-align: center; }
+.row-text { display: flex; flex: 1; flex-direction: column; }
+.row-title { flex: 1; }
+.row-caption { color: var(--stimul-hint); font-size: 13px; }
+.row-kind { min-width: 7.5em; color: var(--stimul-hint); }
+.status-current { background: color-mix(in srgb, var(--stimul-main) 14%, transparent); }
+.status-current .row-title { font-weight: 600; }
+.status-current .row-caption { color: var(--stimul-text); }
+.status-current .row-icon { color: var(--stimul-main-text, var(--stimul-text)); }
+.status-postponed .row-icon { color: var(--stimul-warning-title); }
+.status-missing .row-icon { color: var(--stimul-destructive); }
+
+/* Строка страницы под шапкой Telegram */
+.page-bar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--stimul-separator);
+  background: var(--stimul-bg);
+}
+.page-bar-title { overflow: hidden; font-size: 15px; font-weight: 600; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.page-bar-side { display: flex; }
+.page-bar-side.end { justify-content: flex-end; }
+.page-bar .link { font-size: 15px; }
+
+/* Ход тренировки */
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progress-line { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--stimul-hint); font-size: 13px;
+  font-variant-numeric: tabular-nums; }
+.progress-clock { color: var(--stimul-text); font-weight: 600; }
+.progress-track { height: 4px; overflow: hidden; border-radius: 2px; background: var(--stimul-separator); }
+.progress-fill { height: 100%; border-radius: 2px; background: var(--stimul-main); }
+
+/* Подход */
+.exercise-head { display: flex; flex-direction: column; gap: 4px; }
+.now-line { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.now { color: var(--stimul-accent); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.now .dot { color: var(--stimul-main); }
+.exercise-title { font-size: 26px; font-weight: 700; line-height: 1.15; }
+.set-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.set-title { color: var(--stimul-hint); font-size: 15px; }
+.set-title.kind-calibration { color: var(--stimul-accent); }
+.rail { display: flex; flex: 0 1 50%; gap: 4px; }
+.rail-step { flex: 1; height: 6px; border-radius: 3px; background: var(--stimul-separator); }
+.rail-step.done { background: color-mix(in srgb, var(--stimul-main) 55%, var(--stimul-separator)); }
+.rail-step.current { background: var(--stimul-main); }
+
+.weight-card { display: flex; flex-direction: column; gap: 6px; }
+.weight-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.caption { color: var(--stimul-hint); font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.chip {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--stimul-main) 20%, var(--stimul-section-bg, var(--stimul-bg)));
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.target { font-size: 22px; font-weight: 600; text-align: center; }
+.plates { color: var(--stimul-hint); font-size: 15px; text-align: center; font-variant-numeric: tabular-nums; }
+.why { border-top: 1px solid var(--stimul-separator); text-align: center; }
+.why-steps { margin: 0; padding: 0 0 6px 22px; text-align: left; }
+.why-steps li { display: flex; flex-direction: column; padding: 4px 0; }
+
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--stimul-secondary-bg);
+  color: var(--stimul-link);
+  font-size: 22px;
+  cursor: pointer;
+}
+.round:disabled { color: var(--stimul-hint); opacity: .5; }
+.stepper-value, .stepper-input {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.stepper-value:disabled { color: inherit; }
+.stepper-value.big, .stepper-input.big { flex: 1; font-size: 30px; }
+.stepper-value.big .amount { font-size: 64px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.stepper-value.big .unit { color: var(--stimul-hint); font-size: 22px; }
+.stepper-input { width: 6em; border-bottom: 2px solid var(--stimul-main); color: var(--stimul-text); }
+
+.counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--gap); }
+.counter { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; }
+
+.segmented { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.segmented button {
+  min-height: 44px;
+  border: 1px solid var(--stimul-separator);
+  border-radius: 10px;
+  background: none;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.segmented .chosen { border-color: var(--stimul-main); background: color-mix(in srgb, var(--stimul-main) 20%, transparent); font-weight: 600; }
+
+.last-time { color: var(--stimul-hint); font-size: 15px; }
+.calibration { display: flex; flex-direction: column; gap: 8px; }
+.weight-row { padding-top: 8px; border-top: 1px solid var(--stimul-separator); }
+
+/* Что запишется — над главной кнопкой Telegram. */
+.pending {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--stimul-separator);
+  background: var(--stimul-bg);
+  font-size: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pending:empty { display: none; }
+.pending .differs { color: var(--stimul-warning-title); }
+
+/* Отдых */
+.ring { position: relative; width: min(64vw, 240px); margin: 4px auto; aspect-ratio: 1; }
+.ring svg { width: 100%; height: 100%; }
+.ring-track { fill: none; stroke: var(--stimul-separator); stroke-width: 10; }
+.ring-fill { fill: none; stroke: var(--stimul-main); stroke-linecap: round; stroke-width: 10; transition: stroke-dashoffset .25s linear; }
+.ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-time { font-size: 56px; font-weight: 700; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-label { color: var(--stimul-hint); font-size: 15px; }
+.next { display: flex; flex-direction: column; gap: 2px; }
+.next-label { color: var(--stimul-accent); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.next-target { font-size: 24px; font-weight: 700; }
+.recorded { display: flex; align-items: center; gap: 10px; padding-top: 6px; padding-bottom: 6px; }
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--stimul-main);
+  color: var(--stimul-main-text);
+  font-size: 14px;
+}
+.recorded-text { flex: 1; font-size: 15px; }
+.cloud { color: var(--stimul-hint); white-space: nowrap; }
+
+/* Итог */
+.summary { align-items: center; padding-top: 48px; text-align: center; }
+.summary h1 { font-size: 26px; font-weight: 700; }
+.summary-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--stimul-main);
+  color: var(--stimul-main-text);
+  font-size: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-fill { transition: none; }
+}
