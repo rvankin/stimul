@@ -2,14 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Stimulus</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="page-b2a4cdfd511e.css">
+  <link rel="stylesheet" href="page-21c3a469ae47.css">
 </head>
 <body>
-  <main id="app"></main>
-  <script type="module" src="main-33f35652f14b.js"></script>
+  <main id="app">
+    <div class="launch" role="status" aria-label="Loading data…">
+      <svg class="lift" viewBox="0 0 240 240" width="216" height="216" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="plate" x1="0" y1="1" x2="1" y2="0">
+            <stop stop-color="#30d158"/><stop offset="1" stop-color="#ffd60a"/>
+          </linearGradient>
+          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+            <stop stop-color="#30d158" stop-opacity="0"/><stop offset=".65" stop-color="#30d158"/><stop offset="1" stop-color="#dfdc18"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#65e473" stop-opacity=".20"/><stop offset="1" stop-color="#65e473" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="120" cy="120" r="118" fill="url(#halo)"/>
+        <circle cx="120" cy="120" r="94" stroke="currentColor" opacity=".09" stroke-width="2"/>
+        <g class="orbit">
+          <path d="M26 120a94 94 0 0 1 188 0" stroke="url(#trail)" stroke-linecap="round" stroke-width="3.5"/>
+          <circle cx="214" cy="120" r="10" fill="#d9e624" opacity=".19"/>
+          <circle cx="214" cy="120" r="4.25" fill="#e1dc15"/>
+        </g>
+        <g transform="translate(52 52) scale(1.36)">
+          <g class="press">
+            <rect x="8" y="47" width="84" height="6" rx="3" fill="currentColor"/>
+            <g fill="url(#plate)" class="plates-left">
+              <rect x="16" y="32" width="7" height="36" rx="2.5"/>
+              <rect x="24" y="23" width="10" height="54" rx="3"/>
+            </g>
+            <g fill="url(#plate)" class="plates-right">
+              <rect x="66" y="23" width="10" height="54" rx="3"/>
+              <rect x="77" y="32" width="7" height="36" rx="2.5"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+  <script type="module" src="main-e048881d6b0b.js"></script>
 </body>
 </html>
