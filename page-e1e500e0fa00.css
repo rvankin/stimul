@@ -3,6 +3,8 @@
    Telegram. Цели касания — не меньше 44×44, подписи с весом и повторами — не мельче 12 pt; при 200 % текста содержимое
    прокручивается. */
 :root {
+  /* Прокрутка в обе стороны без приближения двойным касанием или щипком. */
+  touch-action: pan-x pan-y;
   /* Системная строка iOS и кнопки самого Telegram занимают две соседние области. */
   --stimul-top: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px))
     + var(--tg-content-safe-area-inset-top, 0px));
@@ -29,6 +31,53 @@ html, body {
 button { font: inherit; color: inherit; }
 h1, h2, h3, p { margin: 0; }
 [hidden] { display: none !important; }
+
+/* Знак с экрана запуска iPhone (docs/design/launch-mark.svg). Один подъём на оборот.
+   Заставка уходит вместе с разметкой при первом результате, даже в середине движения. */
+.launch {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--stimul-top));
+  min-height: calc(100dvh - var(--stimul-top));
+  background: var(--stimul-secondary-bg, var(--tg-theme-secondary-bg-color, Canvas));
+}
+
+.lift {
+  display: block;
+  width: min(220px, 62vw, 62dvh);
+  height: auto;
+  color: var(--stimul-launch-bar, #525d69);
+}
+
+.lift .orbit { transform-origin: 120px 120px; animation: orbit 1.9s linear infinite; }
+.lift .press { transform-origin: 50px 50px; animation: press 1.9s infinite; }
+.lift .plates-left, .lift .plates-right { animation: slide-in .43s cubic-bezier(.27, .76, .32, 1) both; }
+.lift .plates-left { --offset: -13px; }
+.lift .plates-right { --offset: 13px; }
+
+@keyframes slide-in {
+  0% { transform: translateX(var(--offset)); }
+  71% { transform: translateX(calc(var(--offset) * -.08)); }
+  100% { transform: none; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(-138deg); }
+  to { transform: rotate(222deg); }
+}
+
+@keyframes press {
+  0%, 100% { transform: translateY(12px) rotate(-8deg); animation-timing-function: ease-in-out; }
+  17% { transform: translateY(15px) rotate(-7deg); animation-timing-function: cubic-bezier(.45, .02, .22, 1); }
+  43% { transform: translateY(-13px) rotate(-23.5deg); animation-timing-function: ease-out; }
+  54% { transform: translateY(-10px) rotate(-22deg); animation-timing-function: ease-in-out; }
+  63% { transform: translateY(-10px) rotate(-22deg); animation-timing-function: cubic-bezier(.38, 0, .49, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift .press, .lift .orbit, .lift .plates-left, .lift .plates-right { animation: none; }
+  .lift .press { transform: rotate(-22deg); }
+}
 
 .hint { color: var(--stimul-hint); }
 .small { font-size: 15px; }
@@ -180,7 +229,7 @@ h1, h2, h3, p { margin: 0; }
 .menu-list .destructive { color: var(--stimul-destructive); }
 
 /* Пустая «Тренировка» */
-.empty {
+.empty, .onboarding {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -189,7 +238,7 @@ h1, h2, h3, p { margin: 0; }
   text-align: center;
 }
 .empty-icon { color: var(--stimul-hint); font-size: 44px; line-height: 1; }
-.empty h1 { font-size: 22px; font-weight: 700; }
+.empty h1, .onboarding h1 { font-size: 22px; font-weight: 700; }
 .empty .button { width: 100%; max-width: 360px; }
 
 /* План дня */
@@ -610,30 +659,140 @@ h1, h2, h3, p { margin: 0; }
 .program-status.current, .program-status.done { color: var(--stimul-main); }
 .program-status.paused { color: var(--stimul-warning-text); }
 
-/* Переключатель разделов, настройки и уведомления об обмене */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 10px 16px 0;
-  padding: 3px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--stimul-hint) 14%, transparent);
+/* Корневые вкладки. Панель участвует в разметке по собственной высоте, включая переносы и отступы. */
+.tab-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--stimul-top));
+  min-height: calc(100dvh - var(--stimul-top));
+  --radius: 19px;
+  --tab-accent: #0068d6;
+  --tab-selection: #e9edf3;
+  --tab-action: #066ed6;
+  --tab-action-label: #fff;
+  --tab-inset: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))
+    + var(--tg-content-safe-area-inset-bottom, 0px));
 }
-.tabs button {
-  min-height: 44px;
-  padding: 4px 2px;
-  border: none;
-  border-radius: 11px;
-  background: transparent;
-  cursor: pointer;
-  font-size: .88rem;
+/* Системные цвета списков iPhone и AccentColor. Шапкой и темой вокруг страницы управляет Telegram. */
+[data-stimul-scheme="dark"] .tab-page {
+  --stimul-secondary-bg: #000;
+  --stimul-bg: #1c1c1e;
+  --stimul-section-bg: #1c1c1e;
+  --stimul-text: #fff;
+  --stimul-hint: rgba(235, 235, 245, .6);
+  --stimul-section-header: var(--stimul-hint);
+  --stimul-subtitle: var(--stimul-hint);
+  --stimul-separator: rgba(84, 84, 88, .5);
+  --tab-accent: #30d158;
+  --tab-selection: #2c2c2e;
+  --tab-action: var(--tab-accent);
+  --tab-action-label: #000;
+  --stimul-link: var(--tab-accent);
+  --stimul-accent: var(--tab-accent);
+  background: var(--stimul-secondary-bg);
+  color: var(--stimul-text);
+}
+.tab-page > .screen {
+  flex: 1 0 auto;
   overflow-wrap: anywhere;
 }
-.tabs [aria-current] {
-  background: var(--stimul-section-bg, var(--stimul-bg));
-  box-shadow: 0 1px 5px #0001;
-  font-weight: 600;
+.tab-page > .screen > h1 {
+  margin: 5px 3px 2px;
+  font-size: 1.82rem;
+  letter-spacing: -.04em;
+  line-height: 1.17;
 }
+.home .day-title { font-size: 1.12rem; }
+.home .day .hint, .home .exercise .hint, .program-rows .hint { font-size: .88rem; }
+.home .exercise .line { font-size: .94rem; }
+.home .day-head > .menu { flex: none; }
+.tab-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  flex: none;
+  padding: 6px 11px calc(10px + var(--tab-inset));
+  background: var(--stimul-secondary-bg);
+  container-type: inline-size;
+}
+.tab-footer::before {
+  content: "";
+  position: absolute;
+  inset: -18px 0 100%;
+  background: linear-gradient(transparent, var(--stimul-secondary-bg));
+  pointer-events: none;
+}
+.tab-action, .tabs {
+  max-width: 580px;
+  margin-inline: auto;
+  border-radius: 44px;
+}
+.tab-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  width: calc(100% - 12px);
+  min-height: 48px;
+  margin-bottom: 10px;
+  border: none;
+  background: var(--tab-action);
+  color: var(--tab-action-label);
+  box-shadow: 0 2px 6px #06508b18, inset 0 1px 2px #ffffff70;
+  cursor: pointer;
+}
+.tab-action svg { width: 15px; height: 15px; flex: none; }
+.tab-action:disabled { opacity: .58; cursor: default; }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  background: var(--stimul-section-bg);
+  background: color-mix(in srgb, var(--stimul-section-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  border: 1px solid color-mix(in srgb, var(--stimul-section-bg) 88%, white);
+  box-shadow: 0 2px 17px #19284b1a, inset 0 0 2px #ffffff55;
+}
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 54px;
+  padding: 4px 1px;
+  border: none;
+  border-radius: 32px;
+  background: transparent;
+  cursor: pointer;
+  font-size: .65rem;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.tabs svg { width: 25px; height: 25px; }
+.tabs [aria-current] {
+  background: var(--tab-selection);
+  color: var(--tab-accent);
+}
+.tabs button:active, .tab-action:active { filter: brightness(.9); }
+@media (max-width: 355px) {
+  .tabs button { font-size: .59rem; }
+}
+/* Если четыре подписи при увеличенном шрифте не помещаются, оставляем целые слова в двух рядах. */
+@container (width < 17rem) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 30px; }
+  .tabs button { flex-direction: row; gap: 5px; min-height: 44px; font-size: min(.65rem, 5.5vw); }
+  .tabs svg { flex: none; width: 21px; height: 21px; }
+}
+.program-mark { flex: none; width: 18px; text-align: center; }
+.program-rows .row-text { min-width: 0; overflow-wrap: anywhere; }
+.import-program { display: flex; align-items: center; gap: 8px; }
+.import-program svg { flex: none; width: 20px; height: 20px; }
+
+/* Настройки и уведомления об обмене */
 .settings h1 { font-size: 24px; }
 .settings h2:not(.section-title) { font-size: 18px; }
 .settings button.row {
@@ -657,6 +816,8 @@ h1, h2, h3, p { margin: 0; }
   min-width: 44px;
 }
 .settings input { display: block; width: 100%; }
+.settings input.value { width: min(50%, 10em); text-align: end; }
+.settings input.value::placeholder { color: var(--stimul-hint); }
 .settings select { color: var(--stimul-link); }
 .settings .radio { width: 18px; height: 18px; border: 1px solid var(--stimul-hint); border-radius: 50%; }
 .settings [aria-pressed=true] .radio { border: 6px solid var(--stimul-link); }
