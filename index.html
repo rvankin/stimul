@@ -1,52 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="stimul-version" content="26.12.1">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <title>Stimulus</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="page-8761af4636cf.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<script>
+  // Older bot menus launch the Mini App at the site root.
+  if (/(?:^#|&)tgWebApp(?:Data|Version|Platform)=/.test(location.hash)) {
+    location.replace('./tg-app/' + location.search + location.hash)
+  }
+</script>
+<title>Stimulus · Strength training</title>
+<meta name="description" content="Stimulus suggests a weight for every set based on your program, workout history and the equipment in your gym.">
+<link rel="alternate" hreflang="en" href="https://rvankin.github.io/stimul/">
+<link rel="alternate" hreflang="ru" href="https://rvankin.github.io/stimul/ru/">
+<link rel="alternate" hreflang="x-default" href="https://rvankin.github.io/stimul/">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/home.js"></script>
 </head>
 <body>
-  <main id="app">
-    <div class="launch" role="status" aria-label="Loading data…">
-      <svg class="lift" viewBox="0 0 240 240" width="216" height="216" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="plate" x1="0" y1="1" x2="1" y2="0">
-            <stop stop-color="#30d158"/><stop offset="1" stop-color="#ffd60a"/>
-          </linearGradient>
-          <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
-            <stop stop-color="#30d158" stop-opacity="0"/><stop offset=".65" stop-color="#30d158"/><stop offset="1" stop-color="#dfdc18"/>
-          </linearGradient>
-          <radialGradient id="halo">
-            <stop stop-color="#65e473" stop-opacity=".20"/><stop offset="1" stop-color="#65e473" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <circle cx="120" cy="120" r="118" fill="url(#halo)"/>
-        <circle cx="120" cy="120" r="94" stroke="currentColor" opacity=".09" stroke-width="2"/>
-        <g class="orbit">
-          <path d="M26 120a94 94 0 0 1 188 0" stroke="url(#trail)" stroke-linecap="round" stroke-width="3.5"/>
-          <circle cx="214" cy="120" r="10" fill="#d9e624" opacity=".19"/>
-          <circle cx="214" cy="120" r="4.25" fill="#e1dc15"/>
-        </g>
-        <g transform="translate(52 52) scale(1.36)">
-          <g class="press">
-            <rect x="8" y="47" width="84" height="6" rx="3" fill="currentColor"/>
-            <g fill="url(#plate)" class="plates-left">
-              <rect x="16" y="32" width="7" height="36" rx="2.5"/>
-              <rect x="24" y="23" width="10" height="54" rx="3"/>
-            </g>
-            <g fill="url(#plate)" class="plates-right">
-              <rect x="66" y="23" width="10" height="54" rx="3"/>
-              <rect x="77" y="32" width="7" height="36" rx="2.5"/>
-            </g>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </main>
-  <script type="module" src="main-1fbd791e3190.js"></script>
-</body>
+<main class="site">
+<div class="wrap">
+<header class="nav">
+<div class="brand">
+<img alt="" src="assets/icon.png" width="40" height="40">Stimulus</div>
+<div class="links">
+<a href="#how">How it works</a>
+<a href="support/">Support</a>
+<a class="lang" href="ru/" lang="ru" hreflang="ru">Русский</a></div>
+</header>
+<div class="hero">
+<div>
+<div class="eyebrow">Strength training</div>
+<h1>How much<br>should I <em>lift?</em></h1>
+<p>Stimulus suggests a weight for every set based on your program, workout history and the equipment in your gym.</p>
+<div class="actions">
+<a class="cta" href="https://t.me/stimulapp" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3 2 10.5q-2 1 0 1.6l5 1.6L18.6 6 10 14.7l-.3 4.1 3.2-2.6 5.2 4q1.2.8 1.6-1L23 4q.2-1.6-2-1Z"/></svg>Open in Telegram</a>
+<a class="more" href="#how">How it works ↓</a></div>
+<div class="version">You can log sets in Telegram without a watch. Heart rate is shown in the iPhone and Apple Watch app.</div>
+</div>
+<div class="art photograph" role="group" aria-label="Bench press, 60 kg, 8 reps, RIR 2">
+<div class="plate"></div>
+<button class="phone" aria-label="View screenshot · iPhone" type="button">
+<img class="screen" alt="iPhone" src="assets/iphone-en.png">
+</button>
+<div class="strap"></div>
+<button class="watch" aria-label="View screenshot · Apple Watch" type="button">
+<img class="screen" alt="Apple Watch" src="assets/watch-en.png">
+</button></div></div></div>
+<section class="example" id="how">
+<div class="wrap"><h2>A set at the gym</h2>
+<div class="tablist">
+<button aria-pressed="true">Program</button>
+<button aria-pressed="false">Gym</button>
+<button aria-pressed="false">Result</button></div>
+<div aria-live="polite">
+<div class="detail" >
+<div><small>Set target</small>
+<div class="num">8 · RIR 2</div></div>
+<p>Your program calls for 8 bench press reps. Finish the set when you feel you could do 2 more.</p></div>
+<div class="detail" hidden>
+<div><small>On the bar</small>
+<div class="num">60 kg</div></div>
+<p>The bar weighs 20 kg. Add one 20 kg plate on each side to reach 60 kg. Stimulus takes the plates in your gym into account.</p></div>
+<div class="detail" hidden>
+<div><small>Workout history</small>
+<div class="num">60 kg × 8</div></div>
+<p>Did 8 reps and felt you could do just one more? Record RIR 1. Stimulus will take that into account next time it suggests a weight.</p></div></div>
+<p style="margin:3em 0 0;max-width:48em">Train on iPhone without a watch, or start on Apple Watch and record sets on your wrist while following along on iPhone.</p></div>
+</section>
+<div class="wrap">
+<footer><b>© Stimulus · Roman Vankin</b>
+<a href="privacy/">Privacy policy</a>
+<a href="support/">Support</a>
+</footer></div>
+</main>
+<dialog class="lightbox" aria-labelledby="picture-title">
+<header><b id="picture-title"></b>
+<form method="dialog">
+<button aria-label="Close">×</button>
+</form>
+</header>
+<img alt="">
+</dialog></body>
 </html>
