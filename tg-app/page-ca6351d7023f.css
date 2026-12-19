@@ -237,6 +237,17 @@ button.destructive:not(:disabled), button.danger:not(:disabled) { color: var(--s
   -webkit-tap-highlight-color: transparent;
 }
 :is(input, textarea, select, button, summary, dialog, [tabindex]):focus { outline: none; }
+/* Фокус клавиатуры — нейтральной подсветкой (INTERFACE.md, R31 ревью 17 декабря 2026): после касания рамки нет,
+   по Tab и после возврата клавишей — серая рамка, у пунктов меню и списка — заливка. Поле показывает курсор.
+   Способ ввода — свой признак страницы (`main.ts`): «Назад» Telegram и возврат фокуса после касания его не меняют. */
+[data-input-mode=keyboard] :is(button, summary, select, [tabindex]:not([tabindex="-1"])):focus {
+  outline: 2px solid var(--stimul-hint);
+  outline-offset: 2px;
+}
+[data-input-mode=keyboard] :is([role=menu], [role=listbox]) :is(button, [role=option]):focus {
+  outline: none;
+  background: var(--stimul-secondary-bg);
+}
 :is([role=menu] button, [role=listbox] button, button[aria-haspopup], select):active { opacity: .65; }
 
 /* Пустая «Тренировка» */
@@ -249,6 +260,38 @@ button.destructive:not(:disabled), button.danger:not(:disabled) { color: var(--s
   text-align: center;
 }
 .empty-icon { color: var(--stimul-hint); font-size: 44px; line-height: 1; }
+
+/* Поиск упражнений (F44): поле закреплено под шапкой Telegram над строками, заголовок уходит при прокрутке. Строки
+   под ним при восстановлении места и фокусе не прячутся под полем. */
+.exercise-search {
+  position: sticky;
+  z-index: 4;
+  top: var(--stimul-top);
+  margin: -6px -16px 0;
+  padding: 6px 16px;
+  background: var(--stimul-secondary-bg, #f1f1f1);
+}
+.exercise-search input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--stimul-section-bg, #ffffff);
+  color: var(--stimul-text);
+  font: inherit;
+  outline: none;
+}
+.exercise-search input::placeholder { color: var(--stimul-hint); }
+.exercise-search ~ * :is(button, a) { scroll-margin-top: 64px; }
+.exercise-search-empty { padding-top: 32px; }
+/* `.empty.` — сильнее `.one-off h2` листа разовой (`one-off.css` идёт позже): заголовок везде как в пустой «Истории». */
+.empty.exercise-search-empty h2 {
+  margin: 0; color: var(--stimul-text); font-size: 22px; font-weight: 700; line-height: 1.4; letter-spacing: normal;
+}
+.exercise-search-icon { width: 3.5rem; height: 3.5rem; color: var(--stimul-hint); }
 .empty h1, .onboarding h1 { font-size: 22px; font-weight: 700; }
 .empty .button { width: 100%; max-width: 360px; }
 
