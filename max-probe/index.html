@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="stimul-version" content="26.12.1072">
+  <meta name="color-scheme" content="light dark">
+  <title>Стимул · проба MAX</title>
+  <script src="https://st.max.ru/js/max-web-app.js"></script>
+  <link rel="stylesheet" href="page-c53acea17673.css">
+</head>
+<body>
+  <main>
+    <h1>Стимул · проба MAX</h1>
+    <p class="hint">Синтетические данные. Отчёт сохраняется на этой странице между запусками.</p>
+
+    <section>
+      <h2>1. Хранилище</h2>
+      <p>Базовая проверка читает прошлый маркер, пишет новый и проверяет отсутствующие и удалённые ключи.</p>
+      <button id="storage-basic" type="button">Проверить DeviceStorage</button>
+      <button id="storage-limits" class="secondary" type="button">Измерить пределы</button>
+      <span id="limits-progress" role="status"></span>
+      <p class="hint">Замер пишет куски по 3000 символов до отказа или 2048 кусков, после каждой записи читает её и всё убирает.</p>
+    </section>
+
+    <section>
+      <h2>2. Движок и копия</h2>
+      <p>Wasm автоматически проходит план, разовую тренировку и запись подхода, затем создаёт настоящий <code>.stimulbackup</code>.</p>
+      <button id="wasm" type="button">Повторить Wasm и подход</button>
+      <button id="share" type="button" disabled>Поделиться копией</button>
+      <button id="download" class="secondary" type="button" disabled>Проверить href download</button>
+      <label class="file">Выбрать <code>.stimulbackup</code> или JSON
+        <input id="file" type="file" accept=".stimulbackup,.json,application/json,application/octet-stream">
+      </label>
+    </section>
+
+    <section>
+      <h2>3. Системное поведение</h2>
+      <button id="system" type="button">Back, свайпы и вибрация</button>
+      <button id="rest" class="secondary" type="button">Отдых 10 секунд</button>
+      <p class="hint">Кнопка Back видна три секунды. Таймер отдыха записывает фактическую задержку после сворачивания.</p>
+    </section>
+
+    <section>
+      <h2>Отчёт</h2>
+      <button id="copy-report" class="secondary" type="button">Скопировать JSON</button>
+      <button id="reset-report" class="secondary" type="button">Сбросить отчёт</button>
+      <pre id="report"></pre>
+    </section>
+  </main>
+  <script type="module" src="main-6420d67b5044.js"></script>
+</body>
+</html>
