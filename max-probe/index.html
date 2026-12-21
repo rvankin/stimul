@@ -3,53 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="stimul-version" content="26.12.1083">
+  <meta name="stimul-version" content="26.12.1115">
   <meta name="color-scheme" content="light dark">
-  <title>Стимул · проба MAX</title>
+  <title>Стимул · Проверка MAX</title>
   <script src="https://st.max.ru/js/max-web-app.js"></script>
-  <link rel="stylesheet" href="page-c53acea17673.css">
+  <link rel="stylesheet" href="page-01a75b903477.css">
 </head>
 <body>
   <main>
-    <h1>Стимул · проба MAX</h1>
-    <p class="hint">Синтетические данные. Отчёт сохраняется на этой странице между запусками.</p>
+    <header>
+      <p class="hint" id="client">Стимул</p>
+      <h1>Проверка MAX</h1>
+      <p>Проверки запускаются сами. Используются только тестовые данные.</p>
+    </header>
 
-    <section>
-      <h2>1. Хранилище</h2>
-      <p>MAX на устройстве использует DeviceStorage, MAX Web и обычный браузер — IndexedDB. Базовая проверка читает прошлый маркер, пишет новый и проверяет отсутствующие и удалённые ключи.</p>
-      <button id="storage-basic" type="button">Проверить DeviceStorage</button>
-      <button id="storage-limits" class="secondary" type="button">Измерить пределы</button>
-      <span id="limits-progress" role="status"></span>
-      <p class="hint">Замер пишет куски по 3000 символов до отказа или 2048 кусков, после каждой записи читает её и всё убирает.</p>
-    </section>
+    <h2>Сохранение данных</h2>
+    <dl>
+      <div><dt>После открытия</dt><dd id="previous" role="status">Ищем прошлую запись…</dd></div>
+      <div><dt>Запись сейчас</dt><dd id="write" role="status">Сохраняем и читаем запись…</dd></div>
+    </dl>
+    <p class="hint">При каждом открытии сверяем запись с прошлым отчётом. Если открыли страницу повторно, а запись не найдена, хранить здесь историю пока рискованно.</p>
 
-    <section>
-      <h2>2. Движок и копия</h2>
-      <p>Wasm автоматически проходит план, разовую тренировку и запись подхода, затем создаёт настоящий <code>.stimulbackup</code>.</p>
-      <button id="wasm" type="button">Повторить Wasm и подход</button>
-      <button id="share" type="button" disabled>Поделиться копией</button>
-      <button id="download" class="secondary" type="button" disabled>Проверить href download</button>
-      <label class="file">Выбрать <code>.stimulbackup</code> или JSON
-        <input id="file" type="file" accept=".stimulbackup,.json,application/json,application/octet-stream">
-      </label>
-    </section>
+    <h2>Тренировка</h2>
+    <dl>
+      <div><dt>План и подход</dt><dd id="workout" role="status">Загружаем движок…</dd></div>
+      <div><dt>Копия</dt><dd id="copy" role="status">Готовим файл…</dd></div>
+      <div><dt>Отдых</dt><dd id="timer" role="status">Запускаем таймер…</dd></div>
+    </dl>
 
-    <section>
-      <h2>3. Системное поведение</h2>
-      <button id="system" type="button">Back, свайпы и вибрация</button>
-      <button id="rest" class="secondary" type="button">Отдых 10 секунд</button>
-      <span id="system-progress" role="status"></span>
-      <p class="hint">Кнопка Back видна три секунды. Таймер отдыха записывает фактическую задержку после сворачивания.</p>
-    </section>
-
-    <section>
-      <h2>Отчёт</h2>
-      <button id="share-report" type="button">Поделиться JSON через AirDrop</button>
-      <button id="copy-report" class="secondary" type="button">Скопировать JSON</button>
-      <button id="reset-report" class="secondary" type="button">Сбросить отчёт</button>
-      <pre id="report"></pre>
-    </section>
+    <h2>Возможности MAX</h2>
+    <dl>
+      <div><dt>Кнопка «Назад»</dt><dd id="back" role="status">Проверяем…</dd></div>
+      <div><dt>Управление свайпами</dt><dd id="swipes" role="status">Проверяем…</dd></div>
+      <div><dt>Вибрация</dt><dd id="haptic" role="status">Проверяем…</dd></div>
+    </dl>
+    <details>
+      <summary>Подробности</summary>
+      <section>
+        <h3>Дополнительные проверки</h3>
+        <button id="storage-limits" class="secondary" type="button" disabled>Измерить пределы</button>
+        <span id="limits-progress" role="status"></span>
+        <p class="hint">До 2048 временных записей по 3000 символов. После проверки удаляем их.</p>
+        <button id="wasm" class="secondary" type="button">Повторить тренировку</button>
+        <button id="system" class="secondary" type="button">Повторить проверку MAX</button>
+        <button id="rest" class="secondary" type="button">Отдых 10 секунд</button>
+      </section>
+      <section>
+        <h3>Перенос копии</h3>
+        <p class="hint">Сохранение на устройство и выбор файла проверяются отдельно.</p>
+        <button id="share" type="button" disabled>Поделиться копией</button>
+        <button id="download" class="secondary" type="button" disabled>Скачать копию</button>
+        <label class="file">Выбрать .stimulbackup или JSON
+          <input id="file" type="file" accept=".stimulbackup,.json,application/json,application/octet-stream">
+        </label>
+        <p id="file-status" role="status"></p>
+      </section>
+      <section>
+        <h3>Отчёт</h3>
+        <button id="share-report" type="button">Поделиться JSON через AirDrop</button>
+        <button id="copy-report" class="secondary" type="button">Скопировать JSON</button>
+        <button id="reset-report" class="secondary" type="button">Сбросить отчёт</button>
+        <pre id="report"></pre>
+      </section>
+    </details>
   </main>
-  <script type="module" src="main-d29ce89090a0.js"></script>
+  <script type="module" src="main-a88de010a2c1.js"></script>
 </body>
 </html>

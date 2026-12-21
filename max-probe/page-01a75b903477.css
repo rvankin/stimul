@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+:root {
+  padding-bottom: env(safe-area-inset-bottom);
+  color-scheme: light dark;
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f2f2f7;
+  color: #000;
+}
+body { margin: 0; }
+main { width: min(680px, 100%); margin: 0 auto; padding: 24px 16px 32px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -.025em; }
+h2 { margin: 22px 0 8px; font-size: 18px; }
+h3 { margin: 0 0 10px; font-size: 16px; }
+p { margin: 8px 0 14px; }
+header .hint { margin: 0 0 4px; font-weight: 600; }
+section, dl { margin: 0 0 10px; padding: 0 16px; border-radius: 14px; background: #fff; }
+section { padding-block: 16px; }
+dl div { position: relative; padding: 12px 0 12px 30px; overflow-wrap: anywhere; }
+dl div + div { border-top: 1px solid #80808840; }
+dt { font-weight: 600; }
+dd { margin: 2px 0 0; }
+dd::before {
+  content: "…" / "Проверка идёт";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: #696973;
+}
+dd[data-state="pass"]::before { content: "✓" / "Проверка пройдена"; color: #138342; }
+dd[data-state="warning"]::before { content: "⚠︎" / "Внимание"; color: #b35100; }
+dd[data-state="unknown"]::before { content: "—" / "Нет результата"; }
+summary { padding: 14px 0; min-height: 48px; font-weight: 600; color: #064f99; cursor: pointer; }
+@media (min-width: 580px) {
+  dl div { display: grid; grid-template-columns: 35% 1fr; gap: 12px; }
+  dd { margin: 0; }
+}
+button, .file {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 8px 0;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #066ed6;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+button.secondary { background: #e4ebf5; color: #064f99; }
+button:disabled { opacity: .45; }
+.file { background: #e4ebf5; color: #064f99; cursor: pointer; }
+.file input { display: block; width: 100%; margin-top: 10px; font-size: 13px; }
+.hint, #limits-progress { color: #62636b; font-size: 13px; }
+pre {
+  overflow: auto;
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f2f2f7;
+  font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  :root { background: #000; color: #fff; }
+  section, dl { background: #1c1c1e; }
+  dd::before { color: #b0b0b8; }
+  dd[data-state="pass"]::before, summary { color: #30d158; }
+  dd[data-state="warning"]::before { color: #ff9f0a; }
+  button { background: #30d158; color: #000; }
+  button.secondary, .file { background: #26362b; color: #30d158; }
+  .hint, #limits-progress { color: #b0b0b8; }
+  pre { background: #000; }
+}
