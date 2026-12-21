@@ -27,7 +27,7 @@ li::marker {color:var(--accent)}
 </nav>
 <main>
 <h1 id="stimulus-privacy-policy">Stimulus Privacy Policy</h1>
-<p>Effective December 17, 2026.</p>
+<p>Effective December 21, 2026.</p>
 <h2 id="at-a-glance">At a glance</h2>
 <p>Stimulus for iPhone and Apple Watch works offline without an account. Workout data stays on your devices unless you choose to share it or back it up. The developer does not receive it automatically. The app has no ads, tracking or third-party analytics.</p>
 <p>The separate Telegram mini app uses cloud sync, described below.</p>
@@ -49,18 +49,25 @@ li::marker {color:var(--accent)}
 <p>The app saves strength workouts to Health. Apple Watch workouts include heart rate and active calories. iPhone workouts include only the start and end times.</p>
 <p>Health data is not used for advertising, is not shared with third parties and is not synced by the app through iCloud. You can change or revoke access at any time in Health settings on your iPhone. The app keeps working without it.</p>
 <h2 id="apple-watch-motion-sensors">Apple Watch motion sensors</h2>
-<p>During a set the watch can count reps from wrist movement. If you turn on motion recording, set recordings are sent from the watch to your iPhone (the app's folder in Files), deleted from the watch after that and kept on iPhone for up to 90 days. The folder holds the 500 most recent recordings.</p>
+<p>During a set, the watch can count reps from wrist movement. The App Store version saves the rep count in your workout history. It does not record or transfer the wrist movements themselves.</p>
+<p>In some test builds, you can turn on motion recording separately. The watch then sends recordings to the app’s folder in Files on your iPhone and deletes them from the watch after confirmation. At launch, the app keeps up to 500 of the most recent recordings from the past 90 days. This also applies to existing recordings after you switch to the App Store version.</p>
 <h2 id="iphone-and-apple-watch">iPhone and Apple Watch</h2>
 <p>iPhone and Apple Watch exchange the workout plan and progress directly, using Apple's frameworks (Watch Connectivity and HealthKit), without the developer's servers.</p>
 <h2 id="notifications">Notifications</h2>
 <p>Workout reminders and end-of-rest alerts are local notifications. The device creates them itself, without a server.</p>
+<p>Notifications also appear on the Lock Screen: the end-of-rest alert shows the exercise and the next set target; a reminder shows the program day and workout length. People nearby can see them too. To hide their text on the Lock Screen or turn them off, go to iOS Settings → Notifications → Stimulus.</p>
 <h2 id="lock-screen-and-watch-face">Lock Screen and watch face</h2>
 <p>During a workout, the iPhone Lock Screen and Dynamic Island show a Stimulus card with the program, day, exercise, set, weight, heart rate and calories. People nearby can see it too. Turn it off in iOS Settings → Stimulus → Live Activities. The Lock Screen Card row in the app's Settings opens the same page.</p>
 <p>If you add the Stimulus complication to an Apple Watch face, it shows the next workout and the gym name. To remove it, edit the watch face.</p>
 <h2 id="files-you-save-yourself">Files you save yourself</h2>
 <p>Files are saved only when you ask, in a location you choose, such as Files or iCloud Drive. They are kept under that location’s terms. The app saves exported files without encryption. Keep files containing personal data as carefully as other personal documents.</p>
-<p>A program file contains only the selected program. A backup includes programs, settings, and workout history, including recorded body weight and heart rate. A recovery data file contains the app data and the available workout files. A diagnostic file includes the app state and service logs and may also contain personal data.</p>
+<p>A program file contains only the selected program. An iPhone backup includes programs, gyms, settings, workout history with the weights you lifted, and notes. If the app has trouble reading your data, you can save the readable parts in a separate recovery file.</p>
+<p>When saving these files on iPhone, the app leaves out body weight and its measurement date, age, heart rate, and personal heart rate thresholds. This also applies when you export a backup made before a restore. Notes are saved as written, including any personal details you entered. Files from earlier versions may contain health data.</p>
+<p>When restoring from a file, the app keeps your existing body weight, age, and heart rate settings on this iPhone. It also keeps local measurements for matching workout records. Internal backups used to undo a restore remain complete. Device backups continue to work as before.</p>
+<p>A diagnostic file includes technical identifiers, Apple Watch connection details, logs, and error information. It leaves out workout history, notes, and the original sync packets.</p>
 <p>The developer receives a diagnostic file only if you send it yourself. It is used only to find and fix a problem and is deleted afterwards.</p>
+<h2 id="support-and-links">Support and links</h2>
+<p>When you tap Write an Email, the app fills in the support address and subject. You decide what to write, what to attach and whether to send the email. Share This App passes only the app link to the system share sheet. External links open when you choose them. The destination’s privacy policy applies there.</p>
 <h2 id="deleting-data">Deleting data</h2>
 <p>To remove local data, delete the app from each device where it is installed. Delete workouts saved to Apple Health separately in the Health app.</p>
 <p>A workout deleted from history disappears from the app data right away, but copies may remain in the following places.</p>
@@ -68,7 +75,7 @@ li::marker {color:var(--accent)}
 <li>In up to three local backups made before restores on iPhone, removed when you delete the app.</li>
 <li>In the previous-launch data on iPhone — until the next launch at least an hour later.</li>
 <li>In service copies of earlier formats and of the watch exchange on iPhone (the <code>Legacy</code> and <code>SyncArchive</code> folders) — until you delete the app.</li>
-<li>In that workout's motion recordings — for up to 90 days.</li>
+<li>In motion recordings for up to 90 days if you enabled recording.</li>
 <li>In Health and in backups and files you saved yourself — until you delete them.</li>
 </ul>
 <h2 id="telegram-mini-app">Telegram mini app</h2>
