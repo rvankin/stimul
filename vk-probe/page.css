@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --bg: #f2f2f7; --card: white; --ink: #142236; --muted: #555d6a; --line: #dedfe6;
+  --accent: #0060bf; --fill: #0668ca; --on: white; --tint: #e2efff;
+  --pass: #14733a; --warn: #944402; --alert: #ffeed5;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink); background: var(--bg);
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#07090d; --card:#191c21; --ink:#fafafa; --muted:#bbc3cf; --line:#363b44;
+  --accent:#54dd78; --fill:#30d158; --on:#09150b; --tint:#153124;
+  --pass:#54dd78; --warn:#ffc779; --alert:#342611;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd { margin:0 }
+body {
+  padding: max(16px, env(safe-area-inset-top), var(--top,0px)) max(16px,env(safe-area-inset-right))
+    max(20px,env(safe-area-inset-bottom),var(--bottom,0px)) max(16px,env(safe-area-inset-left));
+}
+main { width:min(100%,650px); margin:auto; overflow-wrap:anywhere }
+header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:4px 4px 15px }
+header img { width:clamp(72px,23vw,124px); height:auto; filter: drop-shadow(0 10px 9px #0f233826) }
+.brand { display:flex; align-items:center; gap:8px; font-size:17px; font-weight:700; letter-spacing:-.03em }
+.brand::before { content:""; width:16px; height:13px; transform:skewX(-19deg); background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px) }
+h1 { margin:6px 0 4px; font-size:clamp(25px,6.4vw,36px); letter-spacing:-.045em; line-height:1.1 }
+#client { font-size:14px; color:var(--muted) }
+.lead { font-weight:600; color:var(--accent); background:var(--tint); padding:14px 17px; border-radius:17px }
+.lead.warn { color:var(--warn); background:var(--alert) }
+.intro,.note,.footnote { color:var(--muted); font-size:14px; margin:8px 8px 0 }
+section { margin:22px 0 0 }
+h2 { font-size:19px; line-height:1.25; letter-spacing:-.025em; margin:0 6px 8px }
+dl,details { border-radius:20px; background:var(--card); padding:0 16px }
+dl div { position:relative; padding:13px 0 13px 30px }
+dl div+div { border-top:1px solid var(--line) }
+dt { font-weight:600; letter-spacing:-.015em }
+dd { color:var(--muted); font-size:15px; margin-top:2px }
+dd::before { content:"…" / "Проверка идёт"; font-size:18px; font-weight:700; line-height:22px; position:absolute; left:0; top:13px; text-align:center; width:20px }
+dd[data-state="ok"]::before { content:"✓" / "Проверка пройдена"; color:var(--pass) }
+dd[data-state="warn"]::before { content:"⚠︎" / "Внимание"; color:var(--warn) }
+dd[data-state="skip"]::before { content:"—" / "Нет результата" }
+button,summary { cursor:pointer; font:inherit; font-weight:600; min-height:48px; color:var(--accent); padding:12px 0 }
+button { width:100%; border:none; background:none; border-radius:16px }
+button:hover:not(:disabled) { background:var(--tint) }
+button:focus-visible,summary:focus-visible,pre:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+button.primary { border-radius:30px; background:var(--fill); color:var(--on); padding:14px }
+button.primary:hover:not(:disabled) { background:var(--fill); filter:brightness(.93) }
+button:disabled { background:transparent; color:var(--muted); font-weight:400; cursor:default }
+.actions { text-align:center }
+details { margin:18px 0 6px }
+summary { line-height:1.5 }
+.more { border-top:1px solid var(--line); padding-bottom:16px }
+h3 { font-size:17px; margin:16px 0 6px }
+.more .note { margin:5px 0 8px }
+[role=status]:not(.lead):not(:empty) { font-size:14px; margin:7px 0 10px; white-space:pre-line }
+pre { margin:8px 0 0; padding:14px; background:var(--bg); border-radius:14px; font:13px/1.5 ui-monospace,monospace; white-space:pre-wrap; overflow:auto; max-height:28em }
+.footnote { text-align:center; margin-bottom:12px }
+@media(min-width:580px) {
+  dl div { display:grid; grid-template-columns:37% 1fr; gap:12px }
+  dd { margin-top:0 }
+  header { margin-top:14px }
+}
+@media(max-width:350px) {
+  header img { width:62px }
+  dl { padding-inline:12px }
+  dl div { padding-left:26px }
+}
