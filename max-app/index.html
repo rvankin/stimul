@@ -2,11 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="stimul-version" content="26.12.1217">
+  <meta name="stimul-version" content="26.12.1243">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Стимул</title>
   <meta name="stimul-host" content="MAX">
+  <!-- Страница из кэша просит файлы прежнего выпуска, на сайте их уже нет: один раз загружаем её мимо кэша, затем повтор
+       кнопкой. Код здесь, а не в main: main и сам мог пропасть. -->
+  <script>
+    (() => {
+      let busy, visible = false;
+      const wait = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+      // Обычная перезагрузка может снова взять HTML из кэша, поэтому сначала дожидаемся нового целиком. Без сети не уходим
+      // на страницу ошибки браузера. `can` — можно ли ещё: за время ожидания человек мог начать записывать подходы.
+      const refresh = window.stimulRefresh = async can => {
+        const response = await fetch(location.href.split('#')[0], { cache: 'reload', signal: wait(10000) });
+        if (!response.ok) throw new Error();
+        await response.text();
+        if (can && !can()) throw new Error();
+        location.reload();
+        await new Promise(() => {});
+      };
+      function failed() {
+        const telegram = window.Telegram?.WebApp, max = window.WebApp;
+        const vk = document.querySelector('meta[name=stimul-host]')?.content === 'VK';
+        // Как в адаптерах: у ВК язык — в параметрах запуска.
+        const user = vk ? new URLSearchParams(location.search).get('vk_language') : (telegram ?? max)?.initDataUnsafe?.user?.language_code;
+        const code = String(user || navigator.language).toLowerCase();
+        const ru = vk ? !code.startsWith('en') : /^ru\b/.test(code.replace('_', '-'));
+        const box = document.createElement('main');
+        box.id = 'stale';
+        // Стилей страницы может не быть, а подложка клиента бывает тёмной.
+        box.style.cssText = 'position:fixed;inset:0;font:17px/1.4 system-ui;text-align:center;padding:30vh 24px 24px;background:Canvas;color:CanvasText';
+        const add = (tag, text) => { const item = document.createElement(tag); item.textContent = text; box.append(item); return item; };
+        add('h1', ru ? 'Не удалось открыть «Стимул»' : 'Couldn’t open Stimulus').style.cssText = 'font-size:22px;margin:0 0 8px';
+        add('p', ru ? 'Проверьте интернет и попробуйте снова.' : 'Check your connection and try again.').style.cssText = 'margin:0 0 24px';
+        const retry = add('button', ru ? 'Попробовать снова' : 'Try again');
+        retry.style.cssText = 'font:inherit;padding:12px 24px;border:0;border-radius:12px;background:#30d158;color:#000';
+        retry.onclick = () => {
+          retry.disabled = true;
+          refresh().catch(() => { retry.disabled = false; });
+        };
+        document.body.replaceChildren(box);
+        // Клиент держит свою заставку, пока страница не сообщит о готовности.
+        for (const ready of [() => telegram?.ready(), () => max?.ready(), () => window.AndroidBridge?.VKWebAppInit('{}'),
+          () => window.webkit?.messageHandlers?.VKWebAppInit?.postMessage({}),
+          () => vk && parent !== window && parent.postMessage({ handler: 'VKWebAppInit', params: {}, type: 'vk-connect' }, '*')]) try { ready(); } catch {}
+      }
+      // Одна попытка на файл за сеанс: пропавшие вместе скрипт и стили не должны перезагружать страницу по очереди.
+      // Ответ — когда перезагрузки не будет; `show` — тогда сообщение с кнопкой.
+      window.stimulStale = async (name, show = true) => {
+        let seen = true;
+        visible ||= show;
+        try {
+          const names = sessionStorage.getItem('stimul.stale') ?? '';
+          seen = names.split(' ').includes(name);
+          if (!seen) sessionStorage.setItem('stimul.stale', names + ' ' + name);
+        } catch { seen = true; }
+        if (!busy && !seen) busy = refresh(visible ? undefined : () => document.querySelector('.launch')).catch(() => { busy = undefined; });
+        await busy;
+        if (visible && !document.getElementById('stale')) failed();
+      };
+      addEventListener('error', ({ target }) => {
+        if (target?.tagName === 'SCRIPT' && target.type === 'module') window.stimulStale(target.src);
+        // Без стилей приложение работает: не вышло обновить — не закрываем его сообщением.
+        else if (target?.tagName === 'LINK' && target.rel === 'stylesheet') window.stimulStale(target.href, false);
+      }, true);
+    })();
+  </script>
   <script src="https://st.max.ru/js/max-web-app.js"></script>
 </head>
 <body>
@@ -182,11 +245,7 @@ p,h1 {margin:0}
   }
   const main = document.createElement('script');
   main.type = 'module';
-  main.src = 'main-f28396b67e59.js';
-  main.onerror = () => {
-    document.body.innerHTML = '<p>Не удалось загрузить «Стимул». Откройте приложение ещё раз.</p>';
-    try { app.ready?.(); } catch {}
-  };
+  main.src = 'main-c3c48354b50c.js';
   document.body.append(main);
 })();
 </script>
