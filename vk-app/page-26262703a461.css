@@ -1060,6 +1060,24 @@ html:has(.workout-sheet[open]) { overflow: hidden; }
   .program-list .row { gap: 7px; padding-inline: 10px; }
 }
 
+/* Своя программа (F52) */
+.program-rows .import-program { width: 100%; }
+.program-item:has(.swipeable) { position: relative; overflow: hidden; }
+.program-item .row.swipeable { touch-action: pan-y; }
+.program-file .link-row { width: 100%; background: none; border: 0; text-align: left; color: var(--stimul-accent); cursor: pointer; }
+.program-method .row + .row, .program-volume .row + .row { border-top: 1px solid var(--stimul-separator); }
+.program-file .program-volume .row { min-height: 44px; font-variant-numeric: tabular-nums; }
+.program-volume .low { color: var(--stimul-caution); }
+.program-method .program-note, .append-week .program-note { margin-top: 6px; }
+.program-rename { width: 100%; border: 0; background: none; color: inherit; font: inherit; }
+.program-name input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; text-align: right; }
+.menu-list .hint { display: block; }
+.day-options .day-label .hint { display: block; font-weight: 400; }
+.program-day .program-head { padding: 0 46px; }
+.program-item:has(.program-start) { display: flex; align-items: center; }
+.program-item:has(.program-start) .row { flex: 1; min-width: 0; }
+.program-start { flex: none; min-height: 44px; padding: 0 16px 0 4px; }
+
 /* План до старта. Кнопка старта и вкладки общие для всех экранов Telegram. */
 .day-menu-toggle, button.day-row, .day-mark > button, .day-options > button, .day-options form button {
   appearance: none;
