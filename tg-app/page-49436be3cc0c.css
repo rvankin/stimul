@@ -1683,7 +1683,7 @@ button.day-row { min-height: 44px; border-radius: 0; }
 }
 :is(.tab-page > .settings, .settings-detail, .equipment-page) .rows { border-radius: var(--radius); }
 :is(.tab-page > .settings, .settings-detail) .rows > .row { min-height: 46px; gap: 8px; padding-block: 10px; }
-:is(.tab-page > .settings, .settings-detail, .equipment-page) .rows > :is(.row, .equipment-row) + :is(.row, .equipment-row) {
+:is(.tab-page > .settings, .settings-detail, .equipment-page) .rows > :is(.row, .equipment-row) ~ :is(.row, .equipment-row) {
   border-top: 0;
   background-image: linear-gradient(var(--stimul-separator), var(--stimul-separator));
   background-size: calc(100% - 16px) 1px;
