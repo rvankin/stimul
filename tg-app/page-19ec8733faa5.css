@@ -1128,6 +1128,9 @@ button.day-row { min-height: 44px; border-radius: 0; }
 .day-link { color: var(--stimul-link); }
 .day-task { color: var(--stimul-positive); }
 .day-mark > .day-label { color: var(--stimul-caution); }
+/* Перестановка (F42) ничего не ограничивает: оранжевый только значок. */
+.day-earlier > .day-icon { flex: none; color: var(--stimul-caution); }
+.day-earlier > .day-label { color: inherit; }
 .day-label { flex: 1; min-width: 0; text-align: left; }
 .day-caption { color: var(--stimul-hint); font-size: .79rem; line-height: 1.35; }
 .day-label > .day-caption { display: block; margin-top: 2px; }
@@ -1416,6 +1419,10 @@ button.day-row { min-height: 44px; border-radius: 0; }
 .history-volume .summary-time { margin-bottom: .5em; }
 
 :is(.history, .history-page) :is(.history-link, .history-trash):active { opacity: .65; }
+.summary-earlier { justify-content: flex-start; color: var(--stimul-link); }
+.summary-earlier > svg { flex: none; }
+.summary-earlier > span { min-width: 0; }
+.summary-earlier small { display: block; font-size: .8125rem; }
 
 .history-progress {
   --radius: 19px;
