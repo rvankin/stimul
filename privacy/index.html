@@ -10,6 +10,11 @@
 body {margin:auto; padding:1.2rem clamp(1rem,5vw,3rem) 4rem; max-width:42rem; font:1.08rem/1.58 system-ui,sans-serif; overflow-wrap:anywhere}
 nav {display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); color:var(--accent)}
 nav a {padding:.7rem 0} .home{text-decoration:none}
+nav details {text-align:right}
+nav summary {display:flex; align-items:center; justify-content:flex-end; gap:.45em; min-height:44px; cursor:pointer; list-style:none}
+nav summary::-webkit-details-marker {display:none}
+nav summary svg {width:1.05em; height:1.05em}
+nav details .lang {display:block}
 a {color:var(--accent); text-underline-offset:.18em}
 h1,h2,h3 {line-height:1.18; letter-spacing:-.025em; text-wrap:balance}
 h1 {font-size:clamp(1.7rem,5.6vw,2.5rem); margin:1em 0 .45em}
@@ -24,19 +29,23 @@ li::marker {color:var(--accent)}
 <body>
 <nav>
 <a class="home" href="../"><strong>Stimulus</strong></a>
-<a class="lang" lang="ru" hreflang="ru" href="../ru/privacy/">Русский</a>
+<details class="language-menu">
+  <summary aria-label="Language, English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 4-5.5 15 0 19 5.5-4 5.5-15 0-19Z"/></svg> EN <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <a class="lang" lang="ru" hreflang="ru" href="../ru/privacy/">Русский</a>
+</details>
 </nav>
 <main>
 <h1 id="stimulus-privacy-policy">Stimulus Privacy Policy</h1>
 <p>Effective December 27, 2026.</p>
+<p>This policy covers Stimulus for iPhone and Apple Watch, the Telegram mini app and this site.</p>
 <h2 id="at-a-glance">At a glance</h2>
 <ul>
 <li>Stimulus for iPhone and Apple Watch works offline without an account. Workout data stays on your devices unless you choose to share it or back it up.</li>
-<li>Stimulus mini apps store data on your device. Some also sync it through the cloud of the platform you open them in.</li>
+<li>The Telegram mini app stores data on your device and syncs it across your devices through Telegram’s cloud storage.</li>
 <li>The developer does not receive your workouts automatically. Stimulus has no server of its own.</li>
 <li>Stimulus has no ads, tracking or third-party analytics.</li>
 </ul>
-<p>Read more: <a href="#iphone-and-apple-watch">iPhone and Apple Watch</a> · <a href="#mini-apps">Mini apps</a>.</p>
+<p><a href="#iphone-and-apple-watch">iPhone and Apple Watch</a> · <a href="#mini-apps">Telegram mini app</a></p>
 <h2 id="iphone-and-apple-watch">iPhone and Apple Watch</h2>
 <p>This section covers the App Store app and its test builds.</p>
 <h3 id="what-is-stored-on-your-devices">What is stored on your devices</h3>
@@ -72,8 +81,6 @@ li::marker {color:var(--accent)}
 <p>A program file contains only the selected program. An iPhone backup includes programs, gyms, settings, workout history with the weights you lifted, and notes. If the app has trouble reading your data, you can save the readable parts in a separate recovery file.</p>
 <p>When saving these files on iPhone, the app leaves out body weight and its measurement date, age, heart rate, and personal heart rate thresholds. This also applies when you export a backup made before a restore. Notes are saved as written, including any personal details you entered. Files from earlier versions may contain health data.</p>
 <p>When restoring from a file, the app keeps your existing body weight, age, and heart rate settings on this iPhone. It also keeps local measurements for matching workout records. Internal backups used to undo a restore remain complete. Device backups continue to work as before.</p>
-<p>A diagnostic file includes technical identifiers, Apple Watch connection details, logs, and error information. It leaves out workout history, notes, and the original sync packets.</p>
-<p>The developer receives a diagnostic file only if you send it yourself. It is used only to find and fix a problem and is deleted afterwards.</p>
 <h3 id="support-and-links">Support and links</h3>
 <p>When you tap Write an Email, the app fills in the support address and subject. You decide what to write, what to attach and whether to send the email. Share This App passes only the app link to the system share sheet. External links open when you choose them. The destination’s privacy policy applies there.</p>
 <h3 id="deleting-data">Deleting data</h3>
@@ -87,29 +94,22 @@ li::marker {color:var(--accent)}
 <li>In Health and in backups and files you saved yourself — until you delete them.</li>
 </ul>
 <h2 id="mini-apps">Mini apps</h2>
-<p>The mini apps work separately from the iPhone app and from each other. They do not access Apple Health or motion sensors. The only way to move data between versions of Stimulus is a file you save and open yourself.</p>
-<h3 id="what-a-mini-app-stores">What a mini app stores</h3>
-<p>Programs, gyms, settings, workout history, the current workout and its sets, body weight if you enter it, and service records with random IDs. When space runs low, the oldest completed workouts may be removed automatically.</p>
-<h3 id="backups-and-restoring">Backups and restoring</h3>
-<p>A backup is saved only when you ask. It includes programs, gyms, settings, history, notes and body weight if you entered it. The file is not encrypted. You choose where to keep it and who to share it with.</p>
-<p>A file you restore from is read on your device. Data from the backup completely replaces your existing data. If the mini app syncs, the data is also replaced in the cloud and then on your other devices. The old data stays on those devices until you tap Delete Here. You can save it to a file first.</p>
-<p>Files from earlier iPhone versions may contain age, heart rate and body weight. If you restore such a file in a mini app that syncs, this information is also stored in the platform’s cloud.</p>
-<h3 id="deleting-data-from-a-mini-app">Deleting data from a mini app</h3>
-<p>Choose Settings → Data → Delete All Data. If the mini app syncs, you need an internet connection. If cloud cleanup is interrupted, it resumes on the next sync. On each other device, after syncing, finish any current workout and tap Delete Here. A local copy may remain there until then.</p>
-<p>Data is kept until you delete it. Deleting it does not affect files you saved or data in other versions of Stimulus. If you need help with deletion, write to <a href="mailto:stimul.app@outlook.com">stimul.app@outlook.com</a>.</p>
-<h3 id="where-each-platform-keeps-your-data">Where each platform keeps your data</h3>
-<p><strong>Telegram.</strong> Data is stored on your device and in Telegram cloud storage for the Stimulus bot, which syncs it across your devices. The mini app compresses the data without adding encryption. After deletion, a version number and a random deletion ID remain in the cloud to keep old records from coming back. <a href="https://telegram.org/privacy">Telegram’s privacy policy</a> covers how Telegram handles your data.</p>
-<p><strong>VK.</strong> Data is stored on your device and in VK Storage, which syncs it across devices signed in to the same account. The log on your device is encrypted, and the key is kept in VK Storage. VK can read the cloud data.</p>
-<ul>
-<li>VK provides launch details, including the app ID, user ID, platform and language. They are used to sign you in, choose a language and keep each account’s records separate. The mini app does not request your name, photo, phone number or friends list.</li>
-<li>If VK keeps the page open, returning to it offline may show the current workout of the last person who used it on this device. History, sync and backup export are unavailable until the account is verified.</li>
-<li>Clearing site data before syncing discards unsynced entries.</li>
-<li>After deletion, VK Storage retains random device keys and deletion markers to open local data and keep old records from coming back. The theme, account binding details and a request counter may stay on your device until you clear site data. If the device cannot delete every entry, encrypted fragments remain until the next successful cleanup. Stimulus tries again when you reopen the log.</li>
-</ul>
-<p><strong>MAX.</strong> Data is stored only in MAX storage on this device. There is no automatic sync, so restoring and deleting affect only this device. MAX Web does not open your training log.</p>
-<h2 id="visiting-this-site-and-loading-mini-apps">Visiting this site and loading mini apps</h2>
-<p>GitHub Pages hosts this page and the mini apps. When you load a page, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub logs your IP address for security</a>. The mini apps do not send your workout log or backup files to GitHub.</p>
-<p>Each mini app also loads its platform’s library: from the platform’s own site for Telegram and MAX, and from jsDelivr for VK, without the page URL in the Referer header. When you open the mini app in VK, GitHub Pages receives the page URL with launch details. The Telegram version keeps your Telegram profile and launch data off GitHub.</p>
+<p>The Telegram mini app works separately from the iPhone app. It does not access Apple Health or motion sensors. The only way to move data between the two apps is to save a file in one and open it in the other.</p>
+<h3 id="what-the-mini-app-stores-and-where"><span id="what-a-mini-app-stores">What the mini app stores and where</span></h3>
+<p>The mini app stores your programs, gyms, settings, workout history, current workout and its sets, and body weight if you enter it. It also keeps technical records with random IDs.</p>
+<p><span id="where-each-platform-keeps-your-data">Your data is stored on your device and in Telegram’s cloud storage for the Stimulus bot.</span> The mini app uses this cloud storage to sync data across your devices. It compresses the data without adding encryption. <a href="https://telegram.org/privacy">Telegram’s privacy policy</a> explains how Telegram handles your data.</p>
+<p>The mini app keeps your data until you delete it. If space runs low, it may automatically remove your oldest completed workouts.</p>
+<h3 id="saving-and-restoring-backups"><span id="backups-and-restoring">Saving and restoring backups</span></h3>
+<p>The mini app saves a backup file only when you ask. It includes your programs, gyms, settings, workout history, notes and body weight if you entered it. The file is not encrypted. You choose where to keep it and who to share it with.</p>
+<p>When you restore a backup, the mini app reads the file on your device. The backup completely replaces your existing data on that device and in Telegram’s cloud storage. The change then syncs to your other devices. On each of those devices, the old data stays until you tap Delete Here. You can save it to a file first.</p>
+<p>Files from earlier versions of the iPhone app may contain your age, heart rate and body weight. If you restore one of these files in the mini app, it also saves that information in Telegram’s cloud storage.</p>
+<h3 id="deleting-data-from-the-telegram-mini-app"><span id="deleting-data-from-a-mini-app">Deleting data from the Telegram mini app</span></h3>
+<p>To delete your data, connect to the internet and choose Settings → Data → Delete All Data. If cloud cleanup is interrupted, it resumes on the next sync. A version number and a random deletion ID remain in Telegram’s cloud storage to keep old records from coming back.</p>
+<p>On each of your other devices, wait for the mini app to sync, finish any current workout and tap Delete Here. A local copy may remain on that device until then.</p>
+<p>Deleting data in the mini app does not affect files you saved or data in other versions of Stimulus. If you need help with deletion, write to <a href="mailto:stimul.app@outlook.com">stimul.app@outlook.com</a>.</p>
+<h2 id="visiting-this-site-and-loading-the-telegram-mini-app"><span id="visiting-this-site-and-loading-mini-apps">Visiting this site and loading the Telegram mini app</span></h2>
+<p>GitHub Pages hosts this page and the Telegram mini app. When you load either page, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub logs your IP address for security</a>.</p>
+<p>The mini app loads Telegram’s library from Telegram’s website. It does not send your workout log, backup files, Telegram profile or launch data to GitHub.</p>
 <h2 id="changes">Changes</h2>
 <p>If the way the app handles data changes, a new version will appear on this page with a new date.</p>
 <h2 id="contact">Contact</h2>

@@ -10,6 +10,11 @@
 body {margin:auto; padding:1.2rem clamp(1rem,5vw,3rem) 4rem; max-width:42rem; font:1.08rem/1.58 system-ui,sans-serif; overflow-wrap:anywhere}
 nav {display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); color:var(--accent)}
 nav a {padding:.7rem 0} .home{text-decoration:none}
+nav details {text-align:right}
+nav summary {display:flex; align-items:center; justify-content:flex-end; gap:.45em; min-height:44px; cursor:pointer; list-style:none}
+nav summary::-webkit-details-marker {display:none}
+nav summary svg {width:1.05em; height:1.05em}
+nav details .lang {display:block}
 a {color:var(--accent); text-underline-offset:.18em}
 h1,h2,h3 {line-height:1.18; letter-spacing:-.025em; text-wrap:balance}
 h1 {font-size:clamp(1.7rem,5.6vw,2.5rem); margin:1em 0 .45em}
@@ -24,7 +29,10 @@ li::marker {color:var(--accent)}
 <body>
 <nav>
 <a class="home" href="../"><strong>Стимул</strong></a>
-<a class="lang" lang="en" hreflang="en" href="../../privacy/">English</a>
+<details class="language-menu">
+  <summary aria-label="Язык, русский"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 4-5.5 15 0 19 5.5-4 5.5-15 0-19Z"/></svg> RU <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <a class="lang" lang="en" hreflang="en" href="../../privacy/">English</a>
+</details>
 </nav>
 <main>
 <h1 id="политика-конфиденциальности-приложения-стимул">Политика конфиденциальности приложения «Стимул»</h1>
@@ -72,8 +80,6 @@ li::marker {color:var(--accent)}
 <p>Файл программы содержит только выбранную программу. В резервную копию на iPhone входят программы, залы, настройки, история тренировок с рабочими весами и заметки. При сбое чтения можно сохранить в отдельный файл ту часть данных, которую приложение смогло прочитать.</p>
 <p>При сохранении этих файлов на iPhone приложение пропускает вес тела и дату измерения, возраст, пульс и личные пороги пульса. Это относится и к выгрузке копии, созданной перед восстановлением. Текст заметок сохраняется целиком, включая личные сведения, которые вы могли ввести сами. Файлы из прежних версий могут содержать показатели здоровья.</p>
 <p>При восстановлении из файла приложение сохраняет имеющиеся на iPhone вес тела, возраст и настройки пульса. Для совпадающих записей тренировок сохраняются и местные измерения. Внутренние копии для отмены восстановления остаются полными. Системное резервное копирование устройства работает по-прежнему.</p>
-<p>В файл диагностики входят технические идентификаторы, состояние связи с часами, служебные журналы и сведения об ошибках. История тренировок, заметки и исходные пакеты обмена в него не включаются.</p>
-<p>Файл диагностики разработчик получает, только если вы сами его пришлёте. Он используется только чтобы найти и исправить ошибку и удаляется после этого.</p>
 <h3 id="поддержка-и-ссылки">Поддержка и ссылки</h3>
 <p>При нажатии «Написать письмо» приложение подставляет адрес поддержки и тему. Вы сами решаете, что написать, что приложить и отправлять ли письмо. «Поделиться приложением» передаёт в системное меню только ссылку на приложение. Внешние ссылки открываются по вашему выбору. На открытой странице действуют правила её владельца.</p>
 <h3 id="удаление-данных">Удаление данных</h3>

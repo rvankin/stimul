@@ -10,6 +10,11 @@
 body {margin:auto; padding:1.2rem clamp(1rem,5vw,3rem) 4rem; max-width:42rem; font:1.08rem/1.58 system-ui,sans-serif; overflow-wrap:anywhere}
 nav {display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); color:var(--accent)}
 nav a {padding:.7rem 0} .home{text-decoration:none}
+nav details {text-align:right}
+nav summary {display:flex; align-items:center; justify-content:flex-end; gap:.45em; min-height:44px; cursor:pointer; list-style:none}
+nav summary::-webkit-details-marker {display:none}
+nav summary svg {width:1.05em; height:1.05em}
+nav details .lang {display:block}
 a {color:var(--accent); text-underline-offset:.18em}
 h1,h2 {line-height:1.18; letter-spacing:-.025em; text-wrap:balance}
 h1 {font-size:clamp(1.7rem,5.6vw,2.5rem); margin:1em 0 .45em}
@@ -21,7 +26,10 @@ li::marker {color:var(--accent)}
 h1{margin-top:1.6em}address{font-style:normal}address a{font-weight:620;font-size:1.28em}footer{margin-top:2em;border-top:1px solid var(--line);padding-top:1.4em}h2{font-size:1.24em}</style>
 </head>
 <body>
-<nav><a class="home" href="../"><strong>Stimulus</strong></a><a class="lang" lang="ru" hreflang="ru" href="../ru/support/">Русский</a></nav>
+<nav><a class="home" href="../"><strong>Stimulus</strong></a><details class="language-menu">
+  <summary aria-label="Language, English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.5 4-5.5 15 0 19 5.5-4 5.5-15 0-19Z"/></svg> EN <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <a class="lang" lang="ru" hreflang="ru" href="../ru/support/">Русский</a>
+</details></nav>
 <main><h1>Support</h1>
  <address><a href="mailto:stimul.app@outlook.com">stimul.app@outlook.com</a></address>
  <p>Tell us whether you use Stimulus on iPhone, Apple Watch or Telegram. Describe what you did and what went wrong.</p>
