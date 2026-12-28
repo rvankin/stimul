@@ -78,7 +78,8 @@ svg {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(120deg, #020a1d, #000719 70%, #00204a);
+  --art-bg: #000719;
+  background: var(--art-bg);
 }
 
 .art {
@@ -86,13 +87,23 @@ svg {
   inset: auto 0 0 auto;
   width: min(80%, 1210px);
   z-index: -1;
-  mask-image: linear-gradient(90deg, transparent 0%, black 34%);
 }
 
 .art img {
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(0deg, #000 92%, transparent 100%);
+}
+
+@media (width > 760px) {
+  .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to right, var(--art-bg), transparent 34%),
+      linear-gradient(to bottom, var(--art-bg), transparent 8%);
+  }
 }
 
 header, nav, .brand, .actions, .cta, .kicker, footer .wrap, footer .wrap div, .help, .lighthead {
@@ -670,13 +681,6 @@ dialog img {
   max-height: 76dvh;
   border-radius: 6px;
   margin: auto;
-}
-
-@media (min-width: 1550px) {
-  .art {
-    right: calc(50% - 790px);
-    mask-image: linear-gradient(90deg, transparent, #000 27% 93%, transparent);
-  }
 }
 
 @media (max-width: 1020px) {
