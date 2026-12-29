@@ -471,6 +471,8 @@ button.destructive:not(:disabled), button.danger:not(:disabled) { color: var(--s
   z-index: 4;
   position: sticky;
   bottom: 0;
+}
+.pending, .pending-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -485,7 +487,9 @@ button.destructive:not(:disabled), button.danger:not(:disabled) { color: var(--s
   font-variant-numeric: tabular-nums;
 }
 .pending:empty { display: none; }
-.pending .differs { color: var(--stimul-warning-title); }
+.pending .differs, .pending-note .differs { color: var(--stimul-warning-title); }
+.recorded-short { display: none; }
+.has-note .recorded-short { display: inline; }
 
 /* Отдых */
 :root:has(.rest-panel) {
@@ -610,7 +614,8 @@ button.destructive:not(:disabled), button.danger:not(:disabled) { color: var(--s
 .summary-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; text-align: center; }
 .summary-tile strong { display: block; font-size: 23px; font-variant-numeric: tabular-nums; }
 .summary-tile small { display: block; font-size: 13px; }
-.summary-spoken {
+/* В прокрутке видна копия текста. Диктор читает только исходную подпись в подвале. */
+.summary-spoken, .has-note .footer-extra {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1708,6 +1713,12 @@ button.day-row { min-height: 44px; border-radius: 0; }
 }
 .settings .note + .note { margin-top: -6px; }
 .settings-detail .help-text h2 { font-size: 1.05rem; }
+.quick-address { border-top: 1px solid var(--stimul-separator); padding: 6px 0 12px; }
+.quick-address > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; }
+.quick-address .link { width: auto; min-height: 44px; padding: 0; }
+.quick-links input { border-radius: 8px; background: var(--stimul-bg); padding: 8px; user-select: text; }
+.quick-links input:focus { outline: 2px solid var(--stimul-link); outline-offset: -2px; }
+.quick-links label { display: grid; gap: 6px; margin: 12px 0; }
 .settings-detail [aria-pressed=true] .radio {
   flex: none;
   border: solid var(--stimul-link);
