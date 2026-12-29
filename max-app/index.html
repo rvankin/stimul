@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="stimul-version" content="26.12.1347">
+  <meta name="stimul-version" content="26.12.1455">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <title>Стимул</title>
@@ -30,8 +30,10 @@
         const user = vk ? new URLSearchParams(location.search).get('vk_language') : (telegram ?? max)?.initDataUnsafe?.user?.language_code;
         const code = String(user || navigator.language).toLowerCase();
         const ru = vk ? !code.startsWith('en') : /^ru\b/.test(code.replace('_', '-'));
+        document.documentElement.lang = ru ? 'ru' : 'en';
         const box = document.createElement('main');
         box.id = 'stale';
+        box.setAttribute('role', 'alert');
         // Стилей страницы может не быть, а подложка клиента бывает тёмной.
         box.style.cssText = 'position:fixed;inset:0;font:17px/1.4 system-ui;text-align:center;padding:30vh 24px 24px;background:Canvas;color:CanvasText';
         const add = (tag, text) => { const item = document.createElement(tag); item.textContent = text; box.append(item); return item; };
@@ -39,9 +41,16 @@
         add('p', ru ? 'Проверьте интернет и попробуйте снова.' : 'Check your connection and try again.').style.cssText = 'margin:0 0 24px';
         const retry = add('button', ru ? 'Попробовать снова' : 'Try again');
         retry.style.cssText = 'font:inherit;padding:12px 24px;border:0;border-radius:12px;background:#30d158;color:#000';
+        const status = document.querySelector('meta[name=stimul-host]') ? null : add('div', '');
+        status?.setAttribute('role', 'status');
+        if (status) box.style.overflowY = 'auto';
         retry.onclick = () => {
           retry.disabled = true;
-          refresh().catch(() => { retry.disabled = false; });
+          if (status) status.textContent = ru ? 'Проверяем подключение…' : 'Checking connection…';
+          refresh().catch(() => {
+            retry.disabled = false;
+            if (status) status.textContent = ru ? 'Не удалось подключиться.' : 'Couldn’t connect.';
+          });
         };
         document.body.replaceChildren(box);
         // Клиент держит свою заставку, пока страница не сообщит о готовности.
@@ -73,7 +82,7 @@
   <script src="https://st.max.ru/js/max-web-app.js"></script>
 </head>
 <body>
-<template id="native"><link rel="stylesheet" href="page-bcc1fa7a7330.css"><main id="app">
+<template id="native"><link rel="stylesheet" href="page-9677d36b66e2.css"><main id="app">
     <div class="launch" role="status" aria-label="Loading data…">
       <svg class="lift" viewBox="0 0 240 240" width="216" height="216" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -220,16 +229,18 @@ p,h1 {margin:0}
 </style>
 <main class="onboarding">
   <div class="welcome-intro">
-    <div class="welcome-brand">Стимул</div>
+    <div class="welcome-brand" data-en="Stimulus">Стимул</div>
     <div class="welcome-art" aria-hidden="true"><img src="welcome-c70dfb638920.webp" alt="" decoding="sync"></div>
-    <h1>Открой «Стимул» <span>в приложении MAX</span></h1>
-    <p>В MAX Web «Стимул» недоступен. Здесь история тренировок не сохранится после обновления страницы или закрытия вкладки.</p>
+    <h1 lang="ru">Открой «Стимул» <span>в приложении MAX</span></h1>
+    <h1 lang="en" hidden>Open Stimulus <span>in the MAX app</span></h1>
+    <p data-en="Stimulus isn’t available on MAX Web. Your workout history would be lost if you refreshed the page or closed the tab.">В MAX Web «Стимул» недоступен. Здесь история тренировок не сохранится после обновления страницы или закрытия вкладки.</p>
   </div>
 </main>
 </template>
 <template id="failed">
   <main style="font:17px/1.5 system-ui;text-align:center;padding:15vh 16px">
-    <h1>Не удалось открыть данные</h1><p>Откройте «Стимул» в приложении MAX ещё раз.</p>
+    <h1 data-en="Couldn’t open your data">Не удалось открыть данные</h1>
+    <p data-en="Open Stimulus in the MAX app again.">Откройте «Стимул» в приложении MAX ещё раз.</p>
   </main>
 </template>
 <script>
@@ -240,12 +251,22 @@ p,h1 {margin:0}
   const show = id => document.body.replaceChildren(document.getElementById(id).content.cloneNode(true));
   show(native ? 'native' : platform === 'web' ? 'web' : 'failed');
   if (!native) {
+    // Здесь ещё нет словаря основной страницы.
+    let language;
+    try { language = app?.initDataUnsafe?.user?.language_code; } catch {}
+    const ru = /^ru(?:$|[-_])/i.test(typeof language === 'string' && language || navigator.language);
+    document.documentElement.lang = ru ? 'ru' : 'en';
+    if (!ru) {
+      document.title = 'Stimulus';
+      for (const item of document.querySelectorAll('[data-en]')) item.textContent = item.dataset.en;
+      for (const title of document.querySelectorAll('h1[lang]')) title.hidden = title.lang !== 'en';
+    }
     try { app?.ready?.(); } catch {}
     return;
   }
   const main = document.createElement('script');
   main.type = 'module';
-  main.src = 'main-d7397b62129f.js';
+  main.src = 'main-3ed7ab501e5e.js';
   document.body.append(main);
 })();
 </script>
