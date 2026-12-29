@@ -1075,6 +1075,41 @@ html:has(.workout-sheet[open]) { overflow: hidden; }
 .program-volume .low { color: var(--stimul-caution); }
 .program-method .program-note, .append-week .program-note { margin-top: 6px; }
 .program-rename { width: 100%; border: 0; background: none; color: inherit; font: inherit; }
+/* F56. Назначение, названия и кнопка закрепления остаются в одной строке списка при любой длине текста. */
+.program-refresh-menu .menu-list {
+  max-height: calc(100dvh - var(--stimul-top) - var(--controls-height, 0px) - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.program-refresh-menu .menu-list button { flex: none; }
+.program-refresh { font-size: 1rem; }
+.program-refresh .program-title {
+  position: sticky;
+  top: var(--stimul-top);
+  z-index: 1;
+  background: var(--stimul-secondary-bg);
+}
+.program-refresh .warning { display: flex; align-items: flex-start; gap: 7px; font-size: .92rem; }
+.program-refresh .warn { color: var(--stimul-caution); margin-top: .18em; }
+.refresh-intro { margin: 0 9px; font-size: .88rem; line-height: 1.35; }
+.program-refresh .program-rows .row { padding-block: 11px; scroll-margin-top: 52px; }
+.program-refresh .row-text { gap: 3px; }
+.refresh-original { font-size: .9rem; color: var(--stimul-hint); }
+.refresh-replacement { display: flex; align-items: flex-start; gap: 6px; font-weight: 600; }
+.refresh-replacement span { min-width: 0; }
+.refresh-replacement .swap { color: var(--stimul-accent); margin-top: .1em; width: 1.05em; height: 1.05em; }
+.refresh-pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--stimul-accent);
+}
+[aria-pressed="true"] .refresh-pin { background: color-mix(in srgb, currentColor 11%, transparent); }
+[aria-pressed="true"] .refresh-pin svg { fill: currentColor; }
+.program-refresh .program-note .up { display: inline-block; vertical-align: middle; margin-right: 4px; color: var(--stimul-positive); }
 .program-name input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; text-align: right; }
 .menu-list .hint { display: block; }
 .day-options .day-label .hint { display: block; font-weight: 400; }
