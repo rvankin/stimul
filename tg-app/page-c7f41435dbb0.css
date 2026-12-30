@@ -81,6 +81,33 @@ h1, h2, h3, p { margin: 0; }
 .strong { font-weight: 600; }
 .center { text-align: center; }
 .line { margin-top: 4px; }
+.technique-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 5px;
+  color: var(--stimul-text);
+  font-size: .84rem;
+  font-weight: 540;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+.technique-caption > svg {
+  flex: none;
+  width: 1.06em;
+  height: 1.06em;
+  margin-top: 1px;
+  color: var(--stimul-link);
+}
+.drop-part {
+  display: block;
+  margin: 5px 0 1px;
+  font-size: .86em;
+  font-weight: 620;
+  line-height: 1.26;
+  color: var(--stimul-positive);
+  overflow-wrap: anywhere;
+}
 
 /* «Обновите Telegram», «Не удалось открыть данные» — без кнопок на странице (макет «Что нового» v5, разделы 3 и 11). */
 .blocked {
@@ -1298,9 +1325,32 @@ button.day-row { min-height: 44px; border-radius: 0; }
   flex: none; max-width: 52%; white-space: normal; gap: 4px; color: var(--stimul-hint); text-align: right;
 }
 .one-off .chevron { height: 16px; }
+/* При возврате фокуса видна вся кнопка вместе с контуром клавиатуры. */
+[data-input-mode=keyboard] .one-technique .choice-row:focus { scroll-margin-block: 4px; }
 .one-off .option { min-height: 44px; gap: 9px; }
 .one-off .option + .option { border-top: 1px solid var(--stimul-separator); }
 .one-off .options { border: 0; width: min(320px, 100vw - 32px); }
+.one-technique .workout-sheet {
+  margin: auto auto 0;
+  width: 100%; max-width: 100%;
+  max-height: min(95dvh, calc(100dvh - var(--stimul-top) - var(--keyboard, 0px) - 48px));
+  --one-inset: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px))
+    + var(--tg-content-safe-area-inset-bottom, 0px));
+  padding: 8px 18px max(14px, var(--one-inset));
+  border-radius: 23px 23px 0 0;
+}
+:root[data-stimul-vk] .one-technique .workout-sheet {
+  max-width: calc(100vw - var(--vk-safe-left) - var(--vk-safe-right));
+}
+.one-technique .options { width: 100%; }
+.one-technique .option, .one-technique .one-cancel {
+  padding-inline: 0; min-height: 51px;
+}
+.one-technique .one-cancel { justify-content: center; border-top: 1px solid var(--stimul-separator); }
+/* У панели ВК и MAX эта же команда уже есть нижней строкой листа. */
+.one-technique .workout-sheet > .controls-back { display: none; }
+.one-partner .one-foot { margin-top: 0; }
+.one-partner .card { margin-top: 10px; }
 .one-off .one-switch { display: block; flex: none; width: 47px; height: 28px; padding: 2px; background: var(--stimul-separator); border-radius: 28px; }
 .one-off .one-switch::before { content: ""; display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #0003; }
 .one-off .one-switch.on { background: var(--stimul-positive); }
@@ -1423,10 +1473,17 @@ button.day-row { min-height: 44px; border-radius: 0; }
 }
 .history-record-block { padding-block: 0; }
 .history-record-block > p { padding: .5em 0; }
-.history-record-block > :is(button, p) + ul { border-top: 1px solid var(--stimul-separator); }
+.history-record-block > .technique-caption { padding: .55rem 0; margin-top: 0; }
+.history-record-block > :is(button, p, .technique-caption) + :is(ul, .technique-caption) {
+  border-top: 1px solid var(--stimul-separator);
+}
 .history-record-block .history-link { color: var(--stimul-link); font-size: .875rem; }
 .history-page .summary-sets { font-size: .9375rem; }
 .history-page .summary-sets li { align-items: baseline; padding-block: .55em; }
+.history-record-block:has(.technique-caption, .drop-part) .summary-sets { container: technique / inline-size; }
+@container technique (max-width: 15em) {
+  .history-record-block .summary-sets li { grid-template-columns: minmax(0, 1fr); }
+}
 .history-page .summary-plan { font-size: .8125rem; }
 .history-page .summary-plan > .history-icon { color: var(--stimul-caution); }
 
