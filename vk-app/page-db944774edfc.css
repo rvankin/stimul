@@ -1145,6 +1145,39 @@ html:has(.workout-sheet[open]) { overflow: hidden; }
 .program-item:has(.program-start) .row { flex: 1; min-width: 0; }
 .program-start { flex: none; min-height: 44px; padding: 0 16px 0 4px; }
 
+/* Отсчёт подхода. Размер дуги меняется вместе с цифрами и доступной шириной. */
+[data-phase] .one-step {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+[data-phase] .one-step .one-text { min-width: max-content; }
+.timed-readout {
+  --ring: var(--stimul-positive);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+[data-phase='rest'] .timed-readout, [data-phase='preparing'] .timed-readout { --ring: var(--stimul-link); }
+.timed-face {
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  position: relative;
+}
+.timed-face svg { position: absolute; inset: 0; width: 100%; color: var(--ring); transform: rotate(-90deg); }
+.timed-face strong { font-size: min(1.9rem, 11vw); font-variant-numeric: tabular-nums; }
+.timed-progress { display: flex; gap: 4px; width: min(100%, 10rem); }
+.timed-progress i { flex: 1; background: var(--stimul-separator); border-radius: 2px; height: 4px; }
+.timed-progress .past { background: var(--stimul-positive); }
+.timed-progress .current { background: var(--ring); }
+
 /* План до старта. Кнопка старта и вкладки общие для всех экранов Telegram. */
 .day-menu-toggle, button.day-row, .day-mark > button, .day-options > button, .day-options form button {
   appearance: none;
@@ -1193,11 +1226,14 @@ button.day-row { min-height: 44px; border-radius: 0; }
 .day-card > button.day-row:first-child { border-radius: var(--radius) var(--radius) 0 0; }
 .day-card > button.day-row:last-child { border-radius: 0 0 var(--radius) var(--radius); }
 .day-link { color: var(--stimul-link); }
+button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; }
 .day-task { color: var(--stimul-positive); }
 .day-mark > .day-label { color: var(--stimul-caution); }
 /* Перестановка (F42) ничего не ограничивает: оранжевый только значок. */
 .day-earlier > .day-icon { flex: none; color: var(--stimul-caution); }
 .day-earlier > .day-label { color: inherit; }
+.day-unavailable { align-items: flex-start; padding-block: 13px; }
+.day-unavailable > .warn { width: 1.15em; height: 1.15em; color: var(--stimul-caution); }
 .day-label { flex: 1; min-width: 0; text-align: left; }
 .day-caption { color: var(--stimul-hint); font-size: .79rem; line-height: 1.35; }
 .day-label > .day-caption { display: block; margin-top: 2px; }
@@ -1229,6 +1265,8 @@ button.day-row { min-height: 44px; border-radius: 0; }
 .day-options form input { width: calc(100% - 30px); margin: 6px 15px; padding: 9px 0; border-bottom: 1px solid var(--stimul-separator); }
 .day-options form button { justify-content: center; }
 .tab-action:disabled { opacity: .55; }
+.program-way { display: inline-flex; align-items: center; justify-content: center; gap: 8px; overflow-wrap: anywhere; }
+.program-way > svg { flex: none; }
 
 /* Строка упражнения в плане и её экраны до старта. */
 .plan-exercise, .plan-exercise-sheet { overflow-wrap: anywhere; }
@@ -1521,6 +1559,24 @@ button.day-row { min-height: 44px; border-radius: 0; }
 .summary-earlier > span { min-width: 0; }
 .summary-earlier small { display: block; font-size: .8125rem; }
 
+.summary-remaining { padding: 0; }
+.summary-remaining > div { display: grid; gap: 3px; padding: 13px 15px 11px; }
+.summary-remaining h2 { font-size: 1rem; font-weight: 600; margin-bottom: 3px; }
+.summary-remaining p { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; font-size: .8125rem; }
+.summary-remaining p > span:last-child { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.summary-remaining .history-link {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 11px 15px;
+  border-top: 1px solid var(--stimul-separator);
+  line-height: 1.26;
+  color: var(--stimul-link);
+  font-weight: 510;
+}
+.summary-remaining .history-link svg { flex: none; width: 1.28em; height: 1.28em; margin-top: 1px; }
+.summary-remaining span { min-width: 0; }
+.summary-remaining small { display: block; margin-top: 3px; font-size: .8125rem; font-weight: 400; }
+
 .history-progress {
   --radius: 19px;
   --progress-divider: var(--stimul-separator, #d9d9d9);
@@ -1805,6 +1861,31 @@ button.day-row { min-height: 44px; border-radius: 0; }
 }
 .settings .note + .note { margin-top: -6px; }
 .settings-detail .help-text h2 { font-size: 1.05rem; }
+.help-text .science-entry { padding-inline: 0; }
+.science .row-chevron, .science-entry .row-chevron { color: var(--stimul-hint); }
+.science-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 0;
+  font-weight: 550;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.science article { line-height: 1.49; }
+.settings.science article h2:not(.section-title) { font-size: 1.62em; line-height: 1.18; margin-bottom: .7em; }
+.science h3 { font-size: 1.25em; line-height: 1.19; margin: 1.36em 0 .4em; }
+.science article p { margin: 0 0 .85em; }
+.science article > div { padding: .32em 0; border-top: 1px solid var(--stimul-separator); }
+.science article a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 44px;
+  color: var(--stimul-link);
+  font-weight: 570;
+}
+.science article .hint { font-size: .91em; }
 .quick-address { border-top: 1px solid var(--stimul-separator); padding: 6px 0 12px; }
 .quick-address > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; }
 .quick-address .link { width: auto; min-height: 44px; padding: 0; }
@@ -1842,6 +1923,59 @@ button.day-row { min-height: 44px; border-radius: 0; }
   border-radius: 50%;
 }
 .equipment-page .equipment-field input { text-align: end; }
+
+.equipment-page .sheet-head:has(.menu) { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.equipment-page .sheet-head:has(.menu) h1 { grid-column: 2; }
+.gym-choice {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  width: min(390px, 100vw - 32px);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.gym-choice h2 { font-size: 1.1rem; text-align: center; }
+.gym-choice table { table-layout: fixed; border-collapse: collapse; width: 100%; font-size: .86rem; }
+.gym-choice :is(th, td) { text-align: left; vertical-align: top; padding: 7px 4px; }
+.gym-choice thead { color: var(--stimul-hint); }
+.gym-choice th { font-weight: 500; }
+.gym-choice th:first-child { width: 40%; }
+.gym-choice tbody tr { border-top: 1px solid var(--stimul-separator); }
+.gym-choice input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--stimul-separator);
+  border-radius: 10px;
+  color: inherit;
+  background: var(--stimul-bg);
+  font: inherit;
+}
+.gym-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gym-option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--stimul-separator);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--stimul-link);
+  font-weight: 600;
+  text-align: left;
+}
+.gym-option:disabled { color: var(--stimul-hint); }
+.gym-option .hint { display: block; font-weight: 400; margin-top: 4px; }
+.gym-option svg, .gym-file svg { flex: none; }
+.gym-file { overflow-wrap: anywhere; }
+.gym-same { display: flex; align-items: center; gap: 8px; }
+.gym-same svg { flex: none; color: var(--stimul-hint); }
+.gym-choice > button, .gym-choice .gym-buttons button { font-size: 1rem; }
+.gym-choice .hint.small { font-size: .86rem; }
+.gym-choice > .link { text-align: center; }
+.workout-sheet:has(.gym-choice) > .controls-back { display: none; }
 
 /* Первый вход. Те же цвета, заголовок и гантель, что в WelcomeScreen на iPhone. */
 .onboarding {
