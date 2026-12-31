@@ -1831,8 +1831,8 @@ button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; 
   letter-spacing: -.018em;
   overflow-wrap: anywhere;
 }
-:is(.tab-page > .settings, .equipment-page) .section { gap: 7px; }
-:is(.tab-page > .settings, .equipment-page) .section-title {
+:is(.tab-page > .settings, .equipment-page, .settings-detail.iphone) .section { gap: 7px; }
+:is(.tab-page > .settings, .equipment-page, .settings-detail.iphone) .section-title {
   margin: 0 16px;
   font-size: .82rem;
   line-height: 1.3;
@@ -1852,7 +1852,10 @@ button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; 
 }
 .tab-page .settings :is(.value, .picker-value) { color: var(--stimul-hint); text-align: end; min-width: 0; }
 .tab-page .settings .picker-chevron { width: 14px; }
-.tab-page .settings .row-chevron, .equipment-page .row-chevron { color: var(--stimul-hint); opacity: .68; }
+.tab-page .settings .row-chevron, .equipment-page .row-chevron, .settings-detail.iphone .row .row-chevron {
+  color: var(--stimul-hint);
+  opacity: .68;
+}
 :is(.tab-page > .settings, .settings-detail) .note, .equipment-page > p.hint, .equipment-page .section > p.hint {
   font-size: .79rem;
   line-height: 1.35;
@@ -1861,8 +1864,22 @@ button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; 
 }
 .settings .note + .note { margin-top: -6px; }
 .settings-detail .help-text h2 { font-size: 1.05rem; }
-.help-text .science-entry { padding-inline: 0; }
-.science .row-chevron, .science-entry .row-chevron { color: var(--stimul-hint); }
+.settings-detail.iphone .row > span, .settings-detail.iphone .science-link > span { min-width: 0; }
+.settings-detail.iphone .explain, .settings-detail.iphone .groups { display: flex; flex-direction: column; }
+.settings-detail.iphone .explain { gap: 16px; }
+.settings-detail.iphone .explain button { align-self: flex-start; }
+.settings-detail.iphone .groups { gap: var(--gap); }
+.settings-detail.iphone .method-foot { margin: 0 16px; }
+.settings-detail.iphone .method-foot button { width: 100%; justify-content: space-between; }
+.settings-detail.iphone .load .row {
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* Свыше 20 px расширяем зазор до ширины строки, чтобы значение переносилось под название и на ПК. */
+  gap: 2px clamp(8px, (1em - 20px) * 1000, 100%);
+}
+.settings-detail.iphone .load .detail { color: var(--stimul-hint); }
+.science .row-chevron { color: var(--stimul-hint); }
 .science-link {
   display: flex;
   align-items: center;
@@ -1872,11 +1889,12 @@ button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; 
   text-align: start;
   overflow-wrap: anywhere;
 }
-.science article { line-height: 1.49; }
-.settings.science article h2:not(.section-title) { font-size: 1.62em; line-height: 1.18; margin-bottom: .7em; }
-.science h3 { font-size: 1.25em; line-height: 1.19; margin: 1.36em 0 .4em; }
-.science article p { margin: 0 0 .85em; }
-.science article > div { padding: .32em 0; border-top: 1px solid var(--stimul-separator); }
+.science article { line-height: 1.4; }
+.settings.science article h2:not(.section-title) { font-size: 1.05rem; margin-bottom: 6px; }
+.science article h3 { font-size: 1em; font-weight: 700; margin: 16px 0 6px; }
+.science article p { margin: 6px 0; }
+.science article > div { padding: 4px 0 6px; border-top: 1px solid var(--stimul-separator); }
+.science article > div p { margin-top: 0; }
 .science article a {
   display: inline-flex;
   align-items: center;
@@ -1885,7 +1903,6 @@ button[data-remaining-blocked="true"]:disabled { opacity: .42; cursor: default; 
   color: var(--stimul-link);
   font-weight: 570;
 }
-.science article .hint { font-size: .91em; }
 .quick-address { border-top: 1px solid var(--stimul-separator); padding: 6px 0 12px; }
 .quick-address > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; }
 .quick-address .link { width: auto; min-height: 44px; padding: 0; }
