@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #071733;
+  background: white;
+  font: 1rem/1.49 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  color: #123faf;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+a:hover, .src a {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 3px solid #4088cf;
+  outline-offset: -3px;
+}
+
+.sitehead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 6%;
+  background: #030e21;
+  color: white;
+}
+
+.sitehead .language-menu {
+  margin-left: auto;
+  font-size: clamp(.9375rem, 1.15vw, 1.125rem);
+  font-weight: 520;
+  z-index: 5;
+}
+
+.language-menu summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.language-menu summary:focus-visible {
+  outline: 3px solid #ccfa4c;
+  outline-offset: 3px;
+}
+
+.sitehead .logo {
+  color: inherit;
+  gap: .56em;
+  font-size: 1.25rem;
+  font-weight: 710;
+  letter-spacing: -.035em;
+}
+
+.logo i {
+  flex: none;
+  transform: skewX(-20deg);
+  color: #ccfa4c;
+  background: currentColor;
+  width: .25em;
+  height: .69em;
+  box-shadow: .363em 0 currentColor, .726em 0 currentColor;
+  margin: 0 .82em 0 .11em;
+}
+
+main {
+  margin: auto;
+  max-width: 840px;
+  padding: min(6%, 50px) min(9%, 76px) min(9%, 76px);
+}
+
+@media (max-width: 685px) {
+  main {
+    padding: 22px 6% 38px;
+  }
+}
+
+h1, h2 {
+  text-wrap: balance;
+  letter-spacing: -.03em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.8vw, 2.625rem);
+  line-height: 1.04;
+}
+
+h2 {
+  font-size: 1.25em;
+  margin: 1.36em 0 .4em;
+  line-height: 1.19;
+}
+
+p {
+  margin: 0 0 .85em;
+}
+
+.lead {
+  margin-top: .7em;
+  font-size: 1.13em;
+  color: #41536f;
+  line-height: 1.43;
+}
+
+.entries {
+  margin-top: 1.4em;
+}
+
+.entry {
+  display: flex;
+  gap: 14px;
+  padding: 17px 0;
+  border-top: 1px solid #d5deea;
+  color: inherit;
+  font-weight: 580;
+  line-height: 1.2;
+}
+
+.entry:last-child {
+  border-bottom: 1px solid #d5deea;
+}
+
+.entry small {
+  flex: none;
+  color: #52637d;
+  font-size: .85em;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+}
+
+.entry span {
+  flex: 1;
+}
+
+.entry::after {
+  content: "→" / "";
+  color: #123faf;
+}
+
+.back {
+  font-weight: 550;
+  margin-bottom: 25px;
+}
+
+.src {
+  padding: .32em 0;
+  border-top: 1px solid #d7dce5;
+}
+
+.src a {
+  font-weight: 570;
+}
+
+.src p {
+  color: #56667c;
+  font-size: .91em;
+}

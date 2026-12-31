@@ -150,74 +150,6 @@ nav > a, .help, footer a {
   min-height: 44px;
 }
 
-.language-menu {
-  position: relative;
-}
-
-.language-menu > summary {
-  display: flex;
-  align-items: center;
-  gap: .45em;
-  min-height: 44px;
-  list-style: none;
-  padding: 0;
-  white-space: nowrap;
-}
-
-.language-menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.language-menu > summary svg:last-child {
-  width: .9em;
-  height: .9em;
-}
-
-.language-menu[open] > summary svg:last-child {
-  transform: rotate(180deg);
-}
-
-.language-options {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  min-width: 154px;
-  padding: 6px;
-  border: 1px solid #ffffff3d;
-  border-radius: 12px;
-  background: #0b1c39;
-  box-shadow: 0 8px 24px #0006;
-}
-
-.language-menu:not([open]) > .language-options {
-  display: none;
-}
-
-.language-options > span,
-.language-options > a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 7px;
-  white-space: nowrap;
-}
-
-.language-options > span[aria-current="true"] {
-  color: var(--lime);
-  background: #223b38;
-  font-weight: 650;
-}
-
-.language-options > a:hover {
-  background: #20416d;
-  text-decoration: none;
-}
-
-.language-options > a:focus-visible {
-  outline-offset: -2px;
-}
-
 .intro {
   padding: clamp(60px, 6.3vw, 105px) 0 clamp(64px, 5.75vw, 94px);
   position: relative;
@@ -552,6 +484,18 @@ article p {
   color: #123faf;
   font-size: 17px;
   font-weight: 560;
+}
+
+.faqs .help:first-of-type {
+  margin-bottom: 0;
+}
+
+.faqs .help + .help {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 1px 0 16px;
+  line-height: 1.35;
 }
 
 #faq details {
